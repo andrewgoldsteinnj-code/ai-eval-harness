@@ -9,4 +9,3 @@ Ideas for later versions. Not in scope for v0.1.
 - Compare the hand-entered price table with Inspect's own cost fields (`ModelUsage.total_cost`) once a real provider run exists.
 - Feed results into the LLM validation report (issue #8) and the red team report (issue #6).
 - A garak run against the same local model, to compare findings.
-- Add `openai` to the lockfile (Andrew's OK first) so Ollama runs work from a clean install.

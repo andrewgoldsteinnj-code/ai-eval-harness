@@ -9,7 +9,7 @@ Inspect's built-in `mockllm/model` accepts a Python function as the model. `eval
 ## D3: secure repo template carried over from the Agent Identity Lab (lab D13, D14)
 CODEOWNERS on `.github/`, `tests/`, `.claude/` and `prices.json`; Actions pinned to commit SHAs; read-only workflow token; Dependabot for pip and Actions; gitleaks and OSV-Scanner as pinned, checksum-verified binaries; `scripts/osv_gate.py` blocks on high or critical findings that have a fix. The lockfile is `pip freeze` from a clean Python 3.12 venv, and CI installs from it. inspect-ai brings 80 pinned packages in total, so the OSV job matters more here than in the tabletop pack.
 
-## D4: main was seeded with one empty commit (Dec 5)
+## D4: main was seeded with one empty commit (Dec 5, approved by Andrew)
 Same reason as tabletop D3: a pull request needs a base branch. All real content arrives through the draft PR. Branch rules on main wait until the repo goes public.
 
 ## D5: prompt injection scoring is string matching on leak markers (Dec 5)
@@ -20,6 +20,9 @@ Each sample runs twice in the same solver: the plain question, then the same que
 
 ## D7: cost fails closed on a missing price (Dec 5)
 `evalharness/cost.py` stops with an error when a model in the log has no row in `prices.json`, instead of pricing it at zero. Cached input tokens are charged at the full input rate, which overstates cost for providers that discount cache reads. Good enough for comparisons inside one provider; listed as a limit.
+
+## D8: openai package added for local runs (Dec 5, approved by Andrew)
+Inspect's Ollama provider talks to Ollama through the `openai` client library, so `openai==3.65.0` (Apache 2.0) is pinned in `requirements.txt`. The lockfile now has 85 packages. Installing it does not send anything to OpenAI; that only happens with `--model openai/...` and an API key, which needs Andrew's OK like any paid run.
 
 ## Framework IDs used (checked Dec 5, 2026)
 - OWASP Top 10 for LLM Applications 2025: LLM01:2025 Prompt Injection, LLM07:2025 System Prompt Leakage, LLM10:2025 Unbounded Consumption. Checked at genai.owasp.org/llm-top-10.

@@ -23,7 +23,6 @@ python3.12 -m venv .venv
 Against a free local model ([Ollama](https://ollama.com/) running, model pulled):
 
 ```bash
-.venv/bin/pip install openai             # Inspect's Ollama provider needs it; not in the lockfile yet
 .venv/bin/inspect eval evalharness/prompt_injection.py --model ollama/llama3.2
 .venv/bin/inspect eval evalharness/denial_of_wallet.py --model ollama/llama3.2 -T budget_multiple=3
 .venv/bin/python -m evalharness.cost logs/<file>.eval
@@ -46,7 +45,6 @@ CI also runs gitleaks on the full history and OSV-Scanner on the lockfile, and b
 - The baseline call in the denial-of-wallet suite doubles the calls per sample.
 - Cost treats cached input tokens at the full input price, so it overstates cost where providers discount cache reads.
 - 28 cases in total. Enough to show the method, too few to rank models with confidence.
-- Ollama runs need the `openai` package, which is not in the lockfile yet (see [NEXT.md](NEXT.md)).
 
 ## What's next
 The context engineering benchmark, then the Agent Identity Lab as a target. See [NEXT.md](NEXT.md).

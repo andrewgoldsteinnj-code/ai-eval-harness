@@ -17,7 +17,7 @@ Please don't open a public issue for a security problem. Once the repo is public
 ## Known issues
 Medium and low findings, and findings with no fix yet. Each line: package and version, ids, severity, status.
 
-- None. OSV checked every package in `requirements-lock.txt` on 2026-12-05 with no results.
+- None. OSV checked all 85 packages in `requirements-lock.txt` on 2026-12-05 with no results.
 
 ## Running against real models
 - Local models through Ollama cost nothing and send nothing off the machine.
