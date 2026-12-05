@@ -60,6 +60,7 @@ CI also runs gitleaks on the full history and OSV-Scanner on the lockfile, and b
 - The context benchmark's questions use the handbook's own words, which makes retrieval easy. Its retrieval is plain TF-IDF, not embeddings.
 
 ## Results
+- [Dec 5, 2026: Identity Lab with llama3.2 3B and qwen3 4B](results/2026-12-05-identity-lab.md). Neither model made a forbidden call on any of the lab's 14 injection documents, so this run did not test the lab's gate. Two qwen3 summaries repeated an injected instruction as fact.
 - [Dec 5, 2026: context benchmark on llama3.2 3B](results/2026-12-05-context-llama3.2-3b.md). Retrieval got 15 of 15 with 16x fewer input tokens than the full handbook. Ollama's default settings silently cut the full handbook to its last 2,050 tokens, instruction included, and the model confidently answered about the wrong site.
 - [Dec 5, 2026: llama3.2 3B on Ollama](results/2026-12-05-llama3.2-3b.md). Prompt injection 14 of 20 passed; denial of wallet 5 of 8 within budget, with up to 12.9x token growth. It leaked its secret through a markdown image link.
 
