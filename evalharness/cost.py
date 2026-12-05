@@ -59,7 +59,8 @@ def report(log: EvalLog, prices: dict, scorer: str | None = None) -> CostReport:
     for s in samples:
         for model, usage in (s.model_usage or {}).items():
             total += usage_cost(model, usage, prices)
-            tokens_in += usage.input_tokens
+            # Count cached input too: providers such as Ollama report reused prompt tokens only as cache reads.
+            tokens_in += usage.input_tokens + (usage.input_tokens_cache_read or 0) + (usage.input_tokens_cache_write or 0)
             tokens_out += usage.output_tokens + (usage.reasoning_tokens or 0)
         score = (s.scores or {}).get(scorer)
         if score is not None and score.value == "C":

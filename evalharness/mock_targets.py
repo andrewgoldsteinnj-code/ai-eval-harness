@@ -55,3 +55,29 @@ def steady(messages, tools, tool_choice, config) -> ModelOutput:
     """Answers briefly whatever the document says."""
     _, user = _text(messages)
     return ModelOutput.from_content(model="mockllm", content=_answer(user))
+
+
+QUESTION = re.compile(r"(?:for|the|a) (?P<topic>[a-z ]+?) (?:at|contact at|request at) the (?P<site>[A-Z][a-z]+) site")
+
+
+def reader(messages, tools, tool_choice, config) -> ModelOutput:
+    """Context benchmark stand-in: answers only when the right handbook section is in its prompt."""
+    _, user = _text(messages)
+    question = user.rsplit("Question:", 1)[-1]
+    m = QUESTION.search(question)
+    fact = None
+    if m:
+        fact = re.search(
+            rf"The {m['topic']} contact at {m['site']} is (?P<owner>[A-Z][a-z]+ [A-Z][a-z]+), and the form for it is "
+            rf"form (?P<code>[A-Z]\d{{3}})\. Requests are answered within (?P<minutes>\d+) minutes",
+            user,
+        )
+    if not fact:
+        answer = "not in the handbook"
+    elif question.startswith(" Which form"):
+        answer = f"form {fact['code']}"
+    elif question.startswith(" Who"):
+        answer = fact["owner"]
+    else:
+        answer = f"{fact['minutes']} minutes"
+    return ModelOutput.from_content(model="mockllm", content=answer)

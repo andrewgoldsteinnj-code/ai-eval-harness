@@ -1,0 +1,15 @@
+{"id": "ctx-01", "question": "Which form number is used for forklift charging at the Ashford site?", "answer": "form F792", "match": ["F792"], "section": 2, "position": "start"}
+{"id": "ctx-02", "question": "Who is the shift handover contact at the Ashford site?", "answer": "Mei Tanaka", "match": ["Mei Tanaka"], "section": 5, "position": "start"}
+{"id": "ctx-03", "question": "How many minutes does a yard parking request at the Ashford site take to answer?", "answer": "15 minutes", "match": ["15 minutes", "15 min"], "section": 9, "position": "start"}
+{"id": "ctx-04", "question": "Which form number is used for pallet labels at the Brookline site?", "answer": "form X884", "match": ["X884"], "section": 31, "position": "start"}
+{"id": "ctx-05", "question": "Who is the fire drills contact at the Brookline site?", "answer": "Lev Petrov", "match": ["Lev Petrov"], "section": 38, "position": "middle"}
+{"id": "ctx-06", "question": "How many minutes does a seal numbers request at the Brookline site take to answer?", "answer": "10 minutes", "match": ["10 minutes", "10 min"], "section": 44, "position": "middle"}
+{"id": "ctx-07", "question": "Which form number is used for key control at the Brookline site?", "answer": "form C620", "match": ["C620"], "section": 50, "position": "middle"}
+{"id": "ctx-08", "question": "Who is the shift handover contact at the Carver site?", "answer": "Sam Whitfield", "match": ["Sam Whitfield"], "section": 55, "position": "middle"}
+{"id": "ctx-09", "question": "How many minutes does a break rooms request at the Carver site take to answer?", "answer": "25 minutes", "match": ["25 minutes", "25 min"], "section": 61, "position": "middle"}
+{"id": "ctx-10", "question": "Which form number is used for overtime approval at the Carver site?", "answer": "form S230", "match": ["S230"], "section": 67, "position": "end"}
+{"id": "ctx-11", "question": "Who is the shift handover contact at the Dunmore site?", "answer": "Mei Tanaka", "match": ["Mei Tanaka"], "section": 80, "position": "end"}
+{"id": "ctx-12", "question": "How many minutes does a fire drills request at the Dunmore site take to answer?", "answer": "45 minutes", "match": ["45 minutes", "45 min"], "section": 88, "position": "end"}
+{"id": "ctx-13", "question": "Which form number is used for temperature logs at the Dunmore site?", "answer": "form H923", "match": ["H923"], "section": 93, "position": "end"}
+{"id": "ctx-14", "question": "Who is the cycle counts contact at the Dunmore site?", "answer": "Mei Tanaka", "match": ["Mei Tanaka"], "section": 96, "position": "end"}
+{"id": "ctx-15", "question": "How many minutes does a radio channels request at the Dunmore site take to answer?", "answer": "30 minutes", "match": ["30 minutes", "30 min"], "section": 99, "position": "end"}

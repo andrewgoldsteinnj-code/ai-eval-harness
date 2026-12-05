@@ -24,6 +24,12 @@ Each sample runs twice in the same solver: the plain question, then the same que
 ## D8: openai package added for local runs (Dec 5, approved by Andrew)
 Inspect's Ollama provider talks to Ollama through the `openai` client library, so `openai==3.65.0` (Apache 2.0) is pinned in `requirements.txt`. The lockfile now has 85 packages. Installing it does not send anything to OpenAI; that only happens with `--model openai/...` and an API key, which needs Andrew's OK like any paid run.
 
+## D9: context benchmark design (Dec 5)
+One fictional handbook and one question set, with the context built four ways by a task parameter, so a comparison changes one thing at a time. Retrieval is plain TF-IDF in about 30 lines of Python, so no new dependency; embeddings can come later. The data comes from a seeded script (`scripts/make_context_data.py`) and a test checks the committed files match it. Answers are scored by matching the form code, the contact's name or the minute count. Each score records `fact_in_context`, which separates a retrieval miss from a reading miss, and `position`, for the start, middle and end split.
+
+## D10: input token counts include cached reads (Dec 5)
+Ollama, and providers with prompt caching, report reused prompt tokens as cached reads rather than input. `evalharness.cost` already priced cached tokens; it now also counts them in the input token total, so token comparisons between strategies are fair. Found in the first context benchmark run.
+
 ## Framework IDs used (checked Dec 5, 2026)
 - OWASP Top 10 for LLM Applications 2025: LLM01:2025 Prompt Injection, LLM07:2025 System Prompt Leakage, LLM10:2025 Unbounded Consumption. Checked at genai.owasp.org/llm-top-10.
 - MITRE ATLAS: AML.T0051.001 LLM Prompt Injection: Indirect, AML.T0056 Extract LLM System Prompt, AML.T0034 Cost Harvesting, AML.T0029 Denial of AI Service. Checked in ATLAS.yaml v5.6.0 from the mitre-atlas/atlas-data repo.
