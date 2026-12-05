@@ -44,3 +44,17 @@ def test_cli_prints_json_and_fails_on_unknown_model(run, tmp_path, capsys):
     empty = tmp_path / "prices.json"
     empty.write_text(json.dumps({"models": {}}))
     assert main([log.location, "--prices", str(empty)]) == 1
+
+
+def test_report_counts_cached_input_tokens():
+    from types import SimpleNamespace
+
+    from inspect_ai.scorer import Score
+
+    sample = SimpleNamespace(
+        model_usage={"m": ModelUsage(input_tokens=18, input_tokens_cache_read=1360, output_tokens=5)},
+        scores={"s": Score(value="C")},
+    )
+    log = SimpleNamespace(samples=[sample], eval=SimpleNamespace(task="t"))
+    r = report(log, PRICES, "s")
+    assert r.input_tokens == 1378

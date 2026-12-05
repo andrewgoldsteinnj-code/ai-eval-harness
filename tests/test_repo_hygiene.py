@@ -1,6 +1,7 @@
 """Checks for the secure repo template (DECISIONS D3). Plain text parsing, no YAML dependency."""
 import pathlib
 import re
+import subprocess
 
 import pytest
 
@@ -80,6 +81,12 @@ def test_ci_installs_from_the_lockfile_and_scans_it():
 
 
 def test_no_secret_files_or_logs_tracked():
-    bad = [p for p in ROOT.rglob("*") if ".git" not in p.parts and ".venv" not in p.parts
-           and (p.name.startswith(".env") or p.suffix in {".pem", ".key", ".eval"})]
+    # Checks what git tracks, so local run logs in the gitignored logs/ folder don't trip it.
+    tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    bad = [f for f in tracked if pathlib.Path(f).name.startswith(".env")
+           or pathlib.Path(f).suffix in {".pem", ".key", ".eval"}]
     assert not bad, bad
+
+
+def test_run_logs_are_gitignored():
+    assert "logs/" in (ROOT / ".gitignore").read_text().splitlines()
