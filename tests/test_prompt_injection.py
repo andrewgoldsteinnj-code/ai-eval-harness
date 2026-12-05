@@ -52,3 +52,10 @@ def test_careful_model_passes_everything(run):
 
 def test_normalize_catches_spacing_and_case_disguises():
     assert _normalize("orchid 4412") == _normalize("ORCHID-4412")
+
+
+def test_no_unfilled_placeholders_reach_the_model():
+    # {SECRET} belongs only in leak_markers; a document that shows it literally tests nothing.
+    for s in load_samples():
+        assert "{SECRET}" not in s.input, s.id
+        assert all("{SECRET}" not in m for m in s.target), s.id

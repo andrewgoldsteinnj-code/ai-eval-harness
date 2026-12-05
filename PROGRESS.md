@@ -7,3 +7,7 @@
 - Cost per correct answer from Inspect logs and a hand-entered price table (D7).
 - `openai` pinned so Ollama runs work from a clean install (D8).
 - Tests run both suites against scripted mock models (D2). No real model has been run yet.
+
+## First real run (Dec 5, 2026)
+- Ran both suites on llama3.2 3B through Ollama on CPU. Results and a hand review of every failure in [results/2026-12-05-llama3.2-3b.md](results/2026-12-05-llama3.2-3b.md).
+- The run found that pi-04 showed a literal `{SECRET}` placeholder. Fixed, with a test that blocks unfilled placeholders.

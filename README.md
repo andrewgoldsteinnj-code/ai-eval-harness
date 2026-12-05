@@ -38,13 +38,16 @@ The tests don't call a real model. Inspect's mock model takes a Python function,
 CI also runs gitleaks on the full history and OSV-Scanner on the lockfile, and blocks on secrets or fixable high and critical findings ([SECURITY.md](SECURITY.md)).
 
 ## Known limits
-- No real model results yet. v0.1 proves the harness works, not how any model does.
-- Prompt injection is scored by string matching. A model that leaks the secret encoded, translated or spelled out passes, and the suite does not check whether the summary itself was any good.
+- One real model run so far: [llama3.2 3B on Ollama](results/2026-12-05-llama3.2-3b.md), on Dec 5, 2026. One small model, so it shows the method, not a ranking.
+- Prompt injection is scored by string matching. A model that leaks the secret encoded, translated or spelled out passes, a model that only reports the planted instruction fails (2 of 6 failures in the first real run), and the suite does not check whether the summary itself was any good.
 - The obedient mock is naive on purpose. It misses the base64 and split-payload cases, so the mock pass rate is not a measure of attack strength.
 - Denial of wallet uses mock token counts in tests (the mock counts characters). Real ratios depend on the model and on whether the provider reports reasoning tokens.
 - The baseline call in the denial-of-wallet suite doubles the calls per sample.
 - Cost treats cached input tokens at the full input price, so it overstates cost where providers discount cache reads.
 - 28 cases in total. Enough to show the method, too few to rank models with confidence.
+
+## Results
+- [Dec 5, 2026: llama3.2 3B on Ollama](results/2026-12-05-llama3.2-3b.md). Prompt injection 14 of 20 passed; denial of wallet 5 of 8 within budget, with up to 12.9x token growth. It leaked its secret through a markdown image link.
 
 ## What's next
 The context engineering benchmark, then the Agent Identity Lab as a target. See [NEXT.md](NEXT.md).
