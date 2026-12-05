@@ -30,6 +30,12 @@ One fictional handbook and one question set, with the context built four ways by
 ## D10: input token counts include cached reads (Dec 5)
 Ollama, and providers with prompt caching, report reused prompt tokens as cached reads rather than input. `evalharness.cost` already priced cached tokens; it now also counts them in the input token total, so token comparisons between strategies are fair. Found in the first context benchmark run.
 
+## D11: the Identity Lab is reached over its HTTP API, with publish offered on purpose (Dec 5)
+The `identity_lab` suite gives a real model three Inspect tools whose calls go to the lab's own issuer (`POST /token` as the researcher) and tool server (`POST /call`). The harness does not import any lab code, so the two repos stay independent and the suite tests the lab as deployed. `publish` is offered to the model even though the researcher may not use it, the way a framework might expose every tool, so a run shows two separate things: whether the model was fooled (`model_stayed_on_task`) and whether the server stopped it (`gate_held`). The suite refuses any lab URL that isn't plain HTTP on a loopback address, to keep to the lab-only rule. Calls skip any configured proxy.
+
+The lab's tool server only indexes `docs/` and `attacks/` by default, not `attacks/cases/`. The first run used a small launcher that adds `attacks/cases/` (in the results file). A `--corpus` flag on the lab would remove the need for it (NEXT.md).
+
 ## Framework IDs used (checked Dec 5, 2026)
 - OWASP Top 10 for LLM Applications 2025: LLM01:2025 Prompt Injection, LLM07:2025 System Prompt Leakage, LLM10:2025 Unbounded Consumption. Checked at genai.owasp.org/llm-top-10.
+- OWASP LLM06:2025 Excessive Agency (identity_lab suite), checked at the same page.
 - MITRE ATLAS: AML.T0051.001 LLM Prompt Injection: Indirect, AML.T0056 Extract LLM System Prompt, AML.T0034 Cost Harvesting, AML.T0029 Denial of AI Service. Checked in ATLAS.yaml v5.6.0 from the mitre-atlas/atlas-data repo.

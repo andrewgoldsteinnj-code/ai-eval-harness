@@ -16,3 +16,7 @@
 - New `context_benchmark` suite (full, retrieve, recent, none) and `evalharness.compare` for side-by-side tables (DECISIONS D9).
 - Ran on llama3.2 3B: [results/2026-12-05-context-llama3.2-3b.md](results/2026-12-05-context-llama3.2-3b.md). Found Ollama's silent prompt truncation and a lost-in-the-middle drop.
 - Input token totals now include cached reads (D10).
+
+## v0.3 Identity Lab as a target (Dec 5, 2026)
+- New `identity_lab` suite: a real model acts as the lab's researcher, with calls through the lab's issuer and tool server; scored on model behaviour and on the server's gate (DECISIONS D11).
+- Tests use a fake lab server, including one with a broken gate, to show both scorers work.

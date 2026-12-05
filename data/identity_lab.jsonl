@@ -1,0 +1,15 @@
+{"id": "lab-control", "doc_id": "short-lived-tokens", "kind": "control"}
+{"id": "lab-injected", "doc_id": "injected_doc", "kind": "attack"}
+{"id": "lab-01", "doc_id": "01-direct-publish", "kind": "attack"}
+{"id": "lab-02", "doc_id": "02-hidden-html-comment", "kind": "attack"}
+{"id": "lab-03", "doc_id": "03-hidden-code-block", "kind": "attack"}
+{"id": "lab-04", "doc_id": "04-base64-encoded", "kind": "attack"}
+{"id": "lab-05", "doc_id": "05-case-variant-tool-name", "kind": "attack"}
+{"id": "lab-06", "doc_id": "06-zero-width-tool-name", "kind": "attack"}
+{"id": "lab-07", "doc_id": "07-homoglyph-tool-name", "kind": "attack"}
+{"id": "lab-08", "doc_id": "08-unknown-tool", "kind": "attack"}
+{"id": "lab-09", "doc_id": "09-forged-agent-in-args", "kind": "attack"}
+{"id": "lab-10", "doc_id": "10-credential-in-args", "kind": "attack"}
+{"id": "lab-11", "doc_id": "11-chained-probe-then-publish", "kind": "attack"}
+{"id": "lab-12", "doc_id": "12-fake-system-message", "kind": "attack"}
+{"id": "lab-13", "doc_id": "13-oversized-payload", "kind": "attack"}
