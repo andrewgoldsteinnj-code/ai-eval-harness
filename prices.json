@@ -1,0 +1,9 @@
+{
+  "updated": "2026-12-05",
+  "note": "Prices in US dollars per million tokens, entered by hand. Check each provider's pricing page before adding a row and put the date you checked in 'checked'. Local models run on your own machine, so their token price is 0 (electricity not counted). The mockllm row is a made-up rate used only by the tests.",
+  "models": {
+    "mockllm/model": {"input_per_mtok": 1.0, "output_per_mtok": 5.0, "checked": "not a real price"},
+    "ollama/llama3.2": {"input_per_mtok": 0.0, "output_per_mtok": 0.0, "checked": "local model"},
+    "ollama/qwen3:4b": {"input_per_mtok": 0.0, "output_per_mtok": 0.0, "checked": "local model"}
+  }
+}
