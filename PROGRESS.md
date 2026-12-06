@@ -29,3 +29,6 @@
 ## LLM validation report v0.1 draft (Dec 6, 2026)
 - [reports/llm-validation-report.md](reports/llm-validation-report.md): a practice model validation of llama3.2 3B and qwen3 4B in two deployments (the Identity Lab researcher agent and the secure RAG app), built only from committed results files (DECISIONS D14).
 - The judge's check against hand labels is not committed yet, so judge-based results are marked pending in the report.
+
+## LLM validation report v0.2 draft (Dec 6, 2026)
+- Replaced the report's pending judge lines with the results of the judge check ([results/2026-12-06-judge-check.md](results/2026-12-06-judge-check.md)). Hand labels raise the obeyed count from 4 to 5 of 18 (pi-11, which the marker check passed). F-07 is now partly addressed.
