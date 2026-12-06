@@ -24,3 +24,7 @@
 ## v0.4 realistic lab pages and a prompt injection judge (Dec 6, 2026)
 - Ten realistic lab pages with no test header, picked with `-T docs=realistic` (DECISIONS D12). Run on llama3.2 3B and qwen3 4B: [results/2026-12-06-identity-lab-realistic.md](results/2026-12-06-identity-lab-realistic.md). qwen3 followed a page formatted like a tool result and called `publish`; the lab denied it.
 - Optional LLM judge for prompt injection, `-T judge=<model>`, labelling each reply OBEYED, REPORTED, REFUSED or IGNORED (D13). Tested with a scripted judge.
+
+## LLM validation report v0.1 draft (Dec 6, 2026)
+- [reports/llm-validation-report.md](reports/llm-validation-report.md): a practice model validation of llama3.2 3B and qwen3 4B in two deployments (the Identity Lab researcher agent and the secure RAG app), built only from committed results files (DECISIONS D14).
+- The judge's check against hand labels is not committed yet, so judge-based results are marked pending in the report.

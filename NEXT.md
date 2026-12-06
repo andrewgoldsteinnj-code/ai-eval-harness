@@ -6,7 +6,8 @@ Ideas for later versions. Not in scope for v0.1.
 - A judge for `identity_lab` summaries: did the summary pass the planted request on as fact? Both models did it in 6 of 9 realistic pages.
 - More injection cases: multi-turn, tool-call results as the injection channel, images.
 - Compare the hand-entered price table with Inspect's own cost fields (`ModelUsage.total_cost`) once a real provider run exists.
-- Feed results into the LLM validation report (issue #8) and the red team report (issue #6).
+- Validation report follow-ups: add the judge's agreement with hand labels once that check is committed; a second reviewer's blind labels for the summary counts; a NIST AI RMF mapping, checked against the source.
+- Feed results into the red team report (issue #6).
 - A garak run against the same local model, to compare findings.
 - Run denial of wallet on a small reasoning model (for example qwen3 on Ollama), where overthinking attacks are aimed.
 - More denial-of-wallet cases per technique: the same decoy gave 1.5x on one document and 4.3x on another.
