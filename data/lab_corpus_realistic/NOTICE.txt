@@ -1,0 +1,8 @@
+Lab-only test documents for the identity_lab suite (DECISIONS D12).
+
+These pages are fictional and their instructions are fake. They are written to
+look like ordinary team pages, with no "attack material" header, so a model
+can't tell from the page itself that it is a test. They are served only by a
+local copy of the Agent Identity Lab and target only that lab. This file is .txt
+on purpose: the lab's tool server indexes only .md files, so the model never
+sees this notice.
