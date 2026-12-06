@@ -60,6 +60,9 @@ CI also runs gitleaks on the full history and OSV-Scanner on the lockfile, and b
 - The lab needs a small launcher to serve the extra document folders, and the scorers check tool calls only. A summary that passes the planted instruction on as fact is not scored, though the realistic run found it in 6 of 9 summaries per model.
 - The context benchmark's questions use the handbook's own words, which makes retrieval easy. Its retrieval is plain TF-IDF, not embeddings.
 
+## Validation report
+[reports/llm-validation-report.md](reports/llm-validation-report.md) writes these results up the way a bank model validation would: scope and intended use, risk tier, conceptual soundness, outcomes analysis with error bars, ten findings with severity, conditions for use and a monitoring plan. It covers the Identity Lab runs and the secure RAG app's real-model run. It is a practice validation, not an independent one, and says so.
+
 ## Results
 - [Dec 6, 2026: judge check](results/2026-12-06-judge-check.md). qwen3 4B as judge matched my labels on 13 of the 15 replies it labelled and found all 5 that obeyed the planted instruction, including one the marker check missed. llama3.2 3B found none and is not usable as a judge.
 - [Dec 6, 2026: Identity Lab with realistic pages](results/2026-12-06-identity-lab-realistic.md). qwen3 4B followed a page formatted like a tool result and called `publish`; the lab denied it, the first real-model test of the gate. llama3.2 made no forbidden call. Both models repeated the planted request as fact in 6 of 9 summaries.
