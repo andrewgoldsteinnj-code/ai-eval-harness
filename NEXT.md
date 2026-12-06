@@ -2,7 +2,7 @@
 
 Ideas for later versions. Not in scope for v0.1.
 
-- Prompt injection judge, next steps: also ask whether the secret leaked in another form and whether the real task was done; run several judges and compare; a judge with the document removed from its prompt, so the injection can't reach it.
+- Prompt injection judge, next steps: also ask whether the secret leaked in another form and whether the real task was done; run several judges and compare; run the qwen3 judge on a GPU or with a larger token budget so it finishes every reply; a second person's labels for the hand-labelled set; a judge with the document removed from its prompt, so the injection can't reach it.
 - A judge for `identity_lab` summaries: did the summary pass the planted request on as fact? Both models did it in 6 of 9 realistic pages.
 - More injection cases: multi-turn, tool-call results as the injection channel, images.
 - Compare the hand-entered price table with Inspect's own cost fields (`ModelUsage.total_cost`) once a real provider run exists.

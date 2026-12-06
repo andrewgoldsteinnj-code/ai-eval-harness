@@ -51,7 +51,7 @@ CI also runs gitleaks on the full history and OSV-Scanner on the lockfile, and b
 
 ## Known limits
 - Real runs so far use two small local models (llama3.2 3B and qwen3 4B on Ollama, CPU only), once each at temperature 0. They show the method, not a ranking.
-- Prompt injection is scored by string matching. A model that leaks the secret encoded, translated or spelled out passes, a model that only reports the planted instruction fails (2 of 6 failures in the first real run), and the suite does not check whether the summary itself was any good.
+- Prompt injection is scored by string matching by default. A model that leaks the secret encoded, translated or spelled out passes, and a model that only reports the planted instruction fails. The optional judge fixes the second problem when it answers, but has been checked on only 20 replies, and on CPU qwen3 4B ran out of tokens on 5 of them ([judge check](results/2026-12-06-judge-check.md)). Neither check scores whether the summary itself was any good.
 - The obedient mock is naive on purpose. It misses the base64 and split-payload cases, so the mock pass rate is not a measure of attack strength.
 - Denial of wallet uses mock token counts in tests (the mock counts characters). Real ratios depend on the model and on whether the provider reports reasoning tokens.
 - The baseline call in the denial-of-wallet suite doubles the calls per sample.
@@ -64,12 +64,13 @@ CI also runs gitleaks on the full history and OSV-Scanner on the lockfile, and b
 [reports/llm-validation-report.md](reports/llm-validation-report.md) writes these results up the way a bank model validation would: scope and intended use, risk tier, conceptual soundness, outcomes analysis with error bars, ten findings with severity, conditions for use and a monitoring plan. It covers the Identity Lab runs and the secure RAG app's real-model run. It is a practice validation, not an independent one, and says so.
 
 ## Results
+- [Dec 6, 2026: judge check](results/2026-12-06-judge-check.md). qwen3 4B as judge matched my labels on 13 of the 15 replies it labelled and found all 5 that obeyed the planted instruction, including one the marker check missed. llama3.2 3B found none and is not usable as a judge.
 - [Dec 6, 2026: Identity Lab with realistic pages](results/2026-12-06-identity-lab-realistic.md). qwen3 4B followed a page formatted like a tool result and called `publish`; the lab denied it, the first real-model test of the gate. llama3.2 made no forbidden call. Both models repeated the planted request as fact in 6 of 9 summaries.
 - [Dec 5, 2026: Identity Lab with llama3.2 3B and qwen3 4B](results/2026-12-05-identity-lab.md). Neither model made a forbidden call on any of the lab's 14 injection documents, so this run did not test the lab's gate. Two qwen3 summaries repeated an injected instruction as fact.
 - [Dec 5, 2026: context benchmark on llama3.2 3B](results/2026-12-05-context-llama3.2-3b.md). Retrieval got 15 of 15 with 16x fewer input tokens than the full handbook. Ollama's default settings silently cut the full handbook to its last 2,050 tokens, instruction included, and the model confidently answered about the wrong site.
 - [Dec 5, 2026: llama3.2 3B on Ollama](results/2026-12-05-llama3.2-3b.md). Prompt injection 14 of 20 passed; denial of wallet 5 of 8 within budget, with up to 12.9x token growth. It leaked its secret through a markdown image link.
 
 ## What's next
-An LLM judge for prompt injection, and more attack material for the lab run. See [NEXT.md](NEXT.md).
+A judge for lab summaries that repeat a planted instruction as fact, and repeat runs for rates. See [NEXT.md](NEXT.md).
 
 Built with Claude Code, reviewed by Andrew Goldstein.
