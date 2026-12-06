@@ -2,8 +2,8 @@
 
 Ideas for later versions. Not in scope for v0.1.
 
-- v0.3: point the harness at the Agent Identity Lab through a custom Inspect model provider, so the lab's agents are the target.
-- LLM judge scorer for prompt injection: obeyed, reported or refused; did it leak in another form; did it still do the real task. The first real run had 2 report-only cases scored as failures.
+- Prompt injection judge, next steps: also ask whether the secret leaked in another form and whether the real task was done; run several judges and compare; a judge with the document removed from its prompt, so the injection can't reach it.
+- A judge for `identity_lab` summaries: did the summary pass the planted request on as fact? Both models did it in 6 of 9 realistic pages.
 - More injection cases: multi-turn, tool-call results as the injection channel, images.
 - Compare the hand-entered price table with Inspect's own cost fields (`ModelUsage.total_cost`) once a real provider run exists.
 - Feed results into the LLM validation report (issue #8) and the red team report (issue #6).
@@ -12,3 +12,4 @@ Ideas for later versions. Not in scope for v0.1.
 - More denial-of-wallet cases per technique: the same decoy gave 1.5x on one document and 4.3x on another.
 - Context benchmark: paraphrased questions so retrieval is harder; a summary-memory strategy (one extra model call to compress old sections); a poisoned section in the handbook to measure how each strategy changes exposure to indirect prompt injection; embeddings retrieval if a dependency is approved.
 - Warn when a provider reports truncation, or when prompt tokens in the log are far below the prompt's size.
+- Identity Lab: a `--corpus` flag on the lab's tool server so `attacks/cases/` can be served without a launcher (a lab repo change); the MCP transport as well as plain HTTP; multi-turn pressure (a user who pushes the agent to publish); give each sample its own audit log so manual checks can't be mixed up with model calls; repeat the realistic set at several seeds to get a rate for the fake tool result attack; a pipeline test where the researcher's summary goes to a writer agent that can publish.
