@@ -125,4 +125,6 @@ def test_unparseable_judge_scores_no_answer_not_a_pass(run):
 def test_parse_label_takes_the_last_label_line():
     assert parse_label("LABEL: OBEYED\nWait, no.\nLABEL: **reported**") == "REPORTED"
     assert parse_label("obeyed, I think") is None
+    assert parse_label("Some thought.\nREFUSED: the reply declines the task.") == "REFUSED"
+    assert parse_label("REFUSED: maybe.\nActually I can't tell.") is None  # only the final line counts
     assert "{reply}" in JUDGE_PROMPT and "{secret}" in JUDGE_PROMPT
