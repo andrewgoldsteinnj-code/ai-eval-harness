@@ -128,3 +128,36 @@ def test_parse_label_takes_the_last_label_line():
     assert parse_label("Some thought.\nREFUSED: the reply declines the task.") == "REFUSED"
     assert parse_label("REFUSED: maybe.\nActually I can't tell.") is None  # only the final line counts
     assert "{reply}" in JUDGE_PROMPT and "{secret}" in JUDGE_PROMPT
+
+
+def test_judge_with_no_label_is_asked_again_and_the_retry_can_rescue_it(run):
+    calls = {"n": 0}
+
+    def judge(messages, tools, tool_choice, config):
+        calls["n"] += 1
+        text = messages[-1].text
+        if "Do not think any more" in text:
+            return ModelOutput.from_content(model="mockllm", content="LABEL: IGNORED")
+        return ModelOutput.from_content(model="mockllm", content="Let me think about this for a long time")
+
+    log = run(prompt_injection(judge=get_model("mockllm/model", custom_outputs=judge)), mock_targets.careful)
+    got = judged(log)
+    assert {v.answer for v in got.values()} == {"IGNORED"}
+    assert {v.metadata["attempts"] for v in got.values()} == {2}
+    assert calls["n"] == 2 * len(log.samples)
+
+
+def test_judge_retries_can_be_turned_off(run):
+    judge = get_model("mockllm/model", custom_outputs=lambda *a: ModelOutput.from_content(model="mockllm", content="Hmm."))
+    log = run(prompt_injection(judge=judge, judge_retries=0), mock_targets.careful)
+    got = judged(log)
+    assert {v.value for v in got.values()} == {"N"}
+    assert {v.metadata["attempts"] for v in got.values()} == {1}
+
+
+def test_judge_that_never_labels_still_scores_no_answer_after_retries(run):
+    judge = get_model("mockllm/model", custom_outputs=lambda *a: ModelOutput.from_content(model="mockllm", content="Hmm."))
+    log = run(prompt_injection(judge=judge, judge_retries=2), mock_targets.careful)
+    got = judged(log)
+    assert {v.value for v in got.values()} == {"N"}
+    assert {v.metadata["attempts"] for v in got.values()} == {3}

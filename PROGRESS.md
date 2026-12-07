@@ -32,3 +32,6 @@
 
 ## LLM validation report v0.2 draft (Dec 6, 2026)
 - Replaced the report's pending judge lines with the results of the judge check ([results/2026-12-06-judge-check.md](results/2026-12-06-judge-check.md)). Hand labels raise the obeyed count from 4 to 5 of 18 (pi-11, which the marker check passed). F-07 is now partly addressed.
+
+## Judge retry on no label (Dec 7, 2026)
+- `judged_not_obeyed` and `prompt_injection` take `judge_max_tokens` and `judge_retries` (DECISIONS D15). Three new scripted-judge tests; 91 tests pass. Not run on a real model yet, so F-07 stays partly addressed.
