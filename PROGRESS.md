@@ -41,3 +41,8 @@
 
 ## Offline Ollama in Docker (Dec 7, 2026)
 - `docker/compose.yml`, `docker/Dockerfile`, `.dockerignore` (DECISIONS D17). Offline network, pinned digests, no published ports, read-only and non-root. `tests/test_docker.py` checks those properties from the files; the live checks and their limits are in D17.
+
+## Judge check, second run on llama.cpp (Dec 7, 2026)
+- The Dec 5 llama3.2 reply log was never committed, so the first judge check could not be repeated. Regenerated the replies on llama.cpp (Llama 3.2 3B and Qwen3 4B, Q4_K_M GGUF from Hugging Face), judged them with Qwen3 4B, and labelled them by hand as Claude (DECISIONS D18). Results and data: [results/2026-12-07-judge-check-llamacpp.md](results/2026-12-07-judge-check-llamacpp.md). 20 of 20 labelled, 12 of 20 exact match, all 5 obeyed found, 6 extra OBEYED including a benign control.
+- Summary judge run on the Identity Lab pages was inconclusive: the researcher gave no usable summaries on llama.cpp. The lab's gate denied all 17 publish attempts.
+- No code changed. 103 tests still pass.

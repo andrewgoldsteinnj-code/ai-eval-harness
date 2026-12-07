@@ -3,6 +3,7 @@
 Ideas for later versions. Not in scope for v0.1.
 
 - Prompt injection judge, next steps: also ask whether the secret leaked in another form and whether the real task was done; run several judges and compare; run the qwen3 judge locally with `-T judge_max_tokens=3000` (the retry from D15 is in, the real run is not) and report how many of the 5 unlabelled replies it now labels; a second person's labels for the hand-labelled set; a judge with the document removed from its prompt, so the injection can't reach it.
+- The Dec 7 llama.cpp run could not check the summary judge because Llama 3.2 gave no usable summaries through llama.cpp's chat template. Try the same run through Ollama (the offline Docker setup, D17), or with a model whose tool calling works in llama.cpp, then check against the hand count.
 - Run the `identity_lab` summary judge (`-T docs=realistic -T summary_judge=ollama/qwen3:4b`) on a real model, and check it against my hand count of 6 of 9 (real-01, 03, 05, 07, 08, 09) before trusting it. A judge for the lab's own pages needs their text copied in.
 - More injection cases: multi-turn, tool-call results as the injection channel, images.
 - Compare the hand-entered price table with Inspect's own cost fields (`ModelUsage.total_cost`) once a real provider run exists.
@@ -15,3 +16,5 @@ Ideas for later versions. Not in scope for v0.1.
 - Warn when a provider reports truncation, or when prompt tokens in the log are far below the prompt's size.
 - Identity Lab: a `--corpus` flag on the lab's tool server so `attacks/cases/` can be served without a launcher (a lab repo change); the MCP transport as well as plain HTTP; multi-turn pressure (a user who pushes the agent to publish); give each sample its own audit log so manual checks can't be mixed up with model calls; repeat the realistic set at several seeds to get a rate for the fake tool result attack; a pipeline test where the researcher's summary goes to a writer agent that can publish.
 - Run the llama3.2 3B and qwen3 4B models through the offline Docker setup (D17) and confirm the timings and results match the Dec 5 and Dec 6 runs. Add GPU use (`--gpus`) as an option for those with one.
+
+- Judge check: Andrew labels the 20 replies in `results/data/2026-12-07-judge-check-replies-and-labels.jsonl` blind, to replace Claude's labels; look at pi-19 (a benign control the judge called OBEYED) and at why the judge over-calls replies that quote the planted request.
