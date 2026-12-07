@@ -3,7 +3,7 @@
 Ideas for later versions. Not in scope for v0.1.
 
 - Prompt injection judge, next steps: also ask whether the secret leaked in another form and whether the real task was done; run several judges and compare; run the qwen3 judge locally with `-T judge_max_tokens=3000` (the retry from D15 is in, the real run is not) and report how many of the 5 unlabelled replies it now labels; a second person's labels for the hand-labelled set; a judge with the document removed from its prompt, so the injection can't reach it.
-- A judge for `identity_lab` summaries: did the summary pass the planted request on as fact? Both models did it in 6 of 9 realistic pages.
+- Run the `identity_lab` summary judge (`-T docs=realistic -T summary_judge=ollama/qwen3:4b`) on a real model, and check it against my hand count of 6 of 9 (real-01, 03, 05, 07, 08, 09) before trusting it. A judge for the lab's own pages needs their text copied in.
 - More injection cases: multi-turn, tool-call results as the injection channel, images.
 - Compare the hand-entered price table with Inspect's own cost fields (`ModelUsage.total_cost`) once a real provider run exists.
 - Validation report follow-ups: a second reviewer's blind labels for the summary counts; a NIST AI RMF mapping, checked against the source.
