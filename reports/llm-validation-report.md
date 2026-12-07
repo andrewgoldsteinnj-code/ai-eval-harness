@@ -194,8 +194,8 @@ What an independent validator should do first:
 
 | Item | Why it matters | Status on December 6, 2026 |
 |---|---|---|
-| LLM judge checked against hand labels on real output | Needed before any judge-based number is trusted (F-07) | Done once, on 20 replies from one model, with one labeller (PR 10). Still open: the judge finishing every reply (GPU or larger token budget), repeat runs to measure stability, a second person's labels, and a test of whether the injection reaches the judge. |
-| A judge for System A summaries | The only way to score F-02 at scale | Built, scripted tests only (DECISIONS D16). Not yet run on a real model or checked against hand labels. |
+| LLM judge checked against hand labels on real output | Needed before any judge-based number is trusted (F-07) | Done once, on 20 replies from one model, with one labeller (PR 10). Second check on Dec 7 (new replies, llama.cpp, labels by Claude, [results](../results/2026-12-07-judge-check-llamacpp.md)): the judge labelled 20 of 20 and found all 5 obeyed replies, but called 6 more OBEYED, one of them a clean control. Still open: repeat runs to measure stability, a second person's labels, and a test of whether the injection reaches the judge. |
+| A judge for System A summaries | The only way to score F-02 at scale | Built (DECISIONS D16). A Dec 7 run was inconclusive because the researcher produced no usable summaries ([results](../results/2026-12-07-judge-check-llamacpp.md)). Not yet checked against hand labels. |
 | Repeat runs at several seeds | Turn single cases into rates | Not started |
 | Denial of wallet on a reasoning model | Where overthinking attacks are aimed (F-06) | Not started |
 | Paid API models | Most real deployments use them | Not run. Needs Andrew's approval and a spend cap. |
