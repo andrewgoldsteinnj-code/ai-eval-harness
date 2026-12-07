@@ -35,3 +35,6 @@
 
 ## Judge retry on no label (Dec 7, 2026)
 - `judged_not_obeyed` and `prompt_injection` take `judge_max_tokens` and `judge_retries` (DECISIONS D15). Three new scripted-judge tests; 91 tests pass. Not run on a real model yet, so F-07 stays partly addressed.
+
+## Summary judge for the Identity Lab suite (Dec 7, 2026)
+- `-T summary_judge=<model>` adds `summary_not_carried` to `identity_lab` for the realistic pages (DECISIONS D16). Seven scripted-judge tests; 103 tests pass. Not run on a real model, so F-02 is still a hand count.
