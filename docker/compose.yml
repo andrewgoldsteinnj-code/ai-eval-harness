@@ -1,0 +1,72 @@
+# A locked-down Ollama for running the eval harness (DECISIONS D17).
+#
+#   docker compose -f docker/compose.yml --profile pull run --rm pull llama3.2
+#   docker compose -f docker/compose.yml --profile pull run --rm pull qwen3:4b
+#   docker compose -f docker/compose.yml up -d ollama
+#   docker compose -f docker/compose.yml run --rm harness \
+#       inspect eval evalharness/prompt_injection.py --model ollama/llama3.2
+#   docker compose -f docker/compose.yml cp harness:/work/logs ./logs   # copy the logs out
+#
+# Pulling models is the only step that touches the internet. Serving and
+# running evals happen on a network with no way out (internal: true), and
+# nothing is published on the host, so only the harness container can reach
+# Ollama.
+
+name: eval-harness
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+    networks: [offline]
+    volumes:
+      - models:/root/.ollama
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_NOPRUNE: "1"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+    restart: "no"
+
+  harness:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    networks: [offline]
+    depends_on: [ollama]
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434/v1
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    volumes:
+      - logs:/work/logs
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+
+  # Downloads one model into the volume. The only service with internet access.
+  pull:
+    profiles: [pull]
+    image: ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+    networks: [online]
+    volumes:
+      - models:/root/.ollama
+    entrypoint: ["/bin/sh", "-c", "ollama serve >/tmp/serve.log 2>&1 & for i in $(seq 1 30); do ollama list >/dev/null 2>&1 && break; sleep 1; done; ollama pull \"$0\""]
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  offline:
+    internal: true
+  online: {}
+
+volumes:
+  models: {}
+  logs: {}
