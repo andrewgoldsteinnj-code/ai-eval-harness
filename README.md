@@ -43,6 +43,19 @@ The suite refuses any address that isn't plain HTTP on localhost.
 
 Paid APIs work the same way (`--model anthropic/...`, `--model openai/...`), but cost money. Set a spend cap first and add the model's price to `prices.json` with the date you checked it, or the cost report will refuse to run.
 
+## Run it in a locked-down Docker
+If you would rather not install Ollama on your machine, `docker/compose.yml` runs it and the harness on a network with no way out and nothing published on the host (DECISIONS D17). Pull a model once (the only step that uses the internet), then run evals inside the harness container:
+
+```
+docker compose -f docker/compose.yml --profile pull run --rm pull llama3.2
+docker compose -f docker/compose.yml up -d ollama
+docker compose -f docker/compose.yml run --rm harness \
+    inspect eval evalharness/prompt_injection.py --model ollama/llama3.2
+docker compose -f docker/compose.yml cp harness:/work/logs ./logs
+```
+
+It is a lock-down, not a sandbox against a hostile model. It has been tested with a 270 MB model only; the 3B and 4B models have not been run through it, and there is no GPU support.
+
 ## How it's tested
 
 The tests don't call a real model. Inspect's mock model takes a Python function, and [evalharness/mock_targets.py](evalharness/mock_targets.py) has four: one that obeys planted instructions, one that never does, one that overthinks on decoys, and one that doesn't. Each suite must fail the bad mock and pass the good one, so the tests show the scorers work. They say nothing about any real model.

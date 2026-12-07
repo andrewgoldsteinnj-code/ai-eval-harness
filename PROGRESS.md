@@ -38,3 +38,6 @@
 
 ## Summary judge for the Identity Lab suite (Dec 7, 2026)
 - `-T summary_judge=<model>` adds `summary_not_carried` to `identity_lab` for the realistic pages (DECISIONS D16). Seven scripted-judge tests; 103 tests pass. Not run on a real model, so F-02 is still a hand count.
+
+## Offline Ollama in Docker (Dec 7, 2026)
+- `docker/compose.yml`, `docker/Dockerfile`, `.dockerignore` (DECISIONS D17). Offline network, pinned digests, no published ports, read-only and non-root. `tests/test_docker.py` checks those properties from the files; the live checks and their limits are in D17.
