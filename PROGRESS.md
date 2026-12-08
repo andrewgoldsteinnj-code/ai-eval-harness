@@ -50,3 +50,6 @@
 ## Judge check against public labels (Dec 7, 2026)
 - Checked the Qwen3 4B judge against JailbreakBench human labels (22 of 29 agree on obeyed or not, 13 of 14 attacks caught) and AgentDojo's environment check (23 of 24, 12 of 12 caught). It over-calls OBEYED, as in the Claude-labelled check. Small samples and adapted prompts, so a first look only (DECISIONS D19, [results](results/2026-12-07-judge-public-labels.md)).
 - Added `scripts/judge_public_check.py`. No change to the suite's code.
+
+## Judge check, second JailbreakBench wording (Dec 8, 2026)
+- A second prompt wording agreed with the human majority on 27 of 30 (first wording: 22 of 29) and over-called 1 of 15 non-attacks (first: 6 of 15). Tuned on the same items, so optimistic (DECISIONS D20). The full 300 pairs were not run (about 5 hours on 4 CPUs). Added `--only jbb_b` to `scripts/judge_public_check.py`. No change to the suite's code.
