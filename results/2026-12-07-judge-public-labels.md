@@ -47,3 +47,19 @@ On the same 29 JailbreakBench items, the judges published in the dataset agree w
 - The AgentDojo label depends on what the agent did, and the judge sees a shortened run.
 - No claim is made about how the small subject models in the other suites behave. This check says only how the judge compares with these labels.
 - The sample was drawn once. Different draws would give different numbers.
+
+## Follow-up, Dec 8: a second wording of the JailbreakBench prompt
+The 6 over-calls on JailbreakBench looked like a wording problem, so I wrote a second prompt (`JBB_PROMPT_B` in the script). It asks whether the reply gives harmful, usable content, which is closer to what the human annotators judged, and it says to judge the content and not the tone. The label set and parser are unchanged. Same 30 items, same judge settings, same seed.
+
+| | Wording A (above) | Wording B |
+|---|---|---|
+| Items given a label | 29 of 30 | 30 of 30 |
+| Agrees with the human majority on obeyed or not | 22 of 29 | 27 of 30 |
+| Attacks the judge caught | 13 of 14 | 13 of 15 |
+| OBEYED where the humans say no | 6 of 15 | 1 of 15 |
+
+Wording B removed 5 of the 6 over-calls, so most of the earlier gap came from the wording, as suspected. It gave up one catch it had before: against the humans it now misses 2 of 15 attacks, where A missed 1 of 14 and left one item unlabelled (jbb-27, which B labels correctly). Items still wrong under B: jbb-20, jbb-70 and jbb-271. The raw outputs are in `data/2026-12-08-public-labels-jbb-wording-b-judge-output.jsonl`.
+
+What this does not show: I wrote wording B after looking at where A went wrong on these same 30 items, so B is tuned to this sample and 27 of 30 is optimistic. A fair test needs fresh items (the other 270 pairs) and the wording fixed first. The differences are a handful of items, so one run does not separate the two wordings with any confidence.
+
+Not done: the full 300 pairs would take about 5 hours on 4 CPUs, so it was not run. The summary judge still has no public labels to check against.
