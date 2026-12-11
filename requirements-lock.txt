@@ -80,7 +80,7 @@ typing-inspection==0.4.5
 typing_extensions==4.16.0
 universal_pathlib==0.3.11
 urllib3==2.8.0
-uvicorn==0.55.0
+uvicorn==0.56.0
 wrapt==2.5.2
 yarl==1.25.1
 zipfile-zstd==0.0.4
