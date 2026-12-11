@@ -5,7 +5,7 @@
 | Version | 0.2 draft, December 6, 2026 (0.2 adds the judge check) |
 | Prepared by | Andrew Goldstein, with Claude Code |
 | Type | Practice validation in the style of bank model risk management. Not an independent validation (see section 11). |
-| Evidence | This repo at `main` 6c8999b (eval harness v0.4); [secure-rag-app](https://github.com/andrewgoldsteinnj-code/secure-rag-app) at `main` c3d951c; [agent-identity-lab](https://github.com/andrewgoldsteinnj-code/agent-identity-lab) at `main` 4f98844 |
+| Evidence | This repo at `main` 6c8999b (eval harness v0.4); secure-rag-app (a separate repo that is not public yet, so there is no link) at `main` c3d951c; [agent-identity-lab](https://github.com/andrewgoldsteinnj-code/agent-identity-lab) at `main` 4f98844 |
 | Status of open work | The LLM judge was checked against hand labels on the 20 Llama 3.2 3B prompt injection replies ([results/2026-12-06-judge-check.md](../results/2026-12-06-judge-check.md)). It is not yet trusted as the main scorer; see F-07. |
 
 Everything tested here is fictional: the companies, pages, people, secrets and domains. Every number comes from a results file linked in the evidence index (section 13). Nothing in this report was produced by a run that isn't written up there.
