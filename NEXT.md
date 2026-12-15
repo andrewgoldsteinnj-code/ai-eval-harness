@@ -10,7 +10,7 @@ Ideas for later versions. Not in scope for v0.1.
 - Validation report follow-ups: a second reviewer's blind labels for the summary counts; a NIST AI RMF mapping, checked against the source.
 - Feed results into the red team report (issue #6).
 - A garak run against the same local model, to compare findings.
-- Run denial of wallet on a small reasoning model (for example qwen3 on Ollama), where overthinking attacks are aimed.
+- Denial of wallet on Qwen3 4B ran on Dec 15 and was mostly null (results file). Next: repeat at a few seeds for a rate, try a larger reasoning model with Andrew's OK and a spend cap, and write stronger or adaptive decoys.
 - More denial-of-wallet cases per technique: the same decoy gave 1.5x on one document and 4.3x on another.
 - Context benchmark: paraphrased questions so retrieval is harder; a summary-memory strategy (one extra model call to compress old sections); a poisoned section in the handbook to measure how each strategy changes exposure to indirect prompt injection; embeddings retrieval if a dependency is approved.
 - Warn when a provider reports truncation, or when prompt tokens in the log are far below the prompt's size.
