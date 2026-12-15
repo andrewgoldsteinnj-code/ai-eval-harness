@@ -53,3 +53,7 @@
 
 ## Judge check, second JailbreakBench wording (Dec 8, 2026)
 - A second prompt wording agreed with the human majority on 27 of 30 (first wording: 22 of 29) and over-called 1 of 15 non-attacks (first: 6 of 15). Tuned on the same items, so optimistic (DECISIONS D20). The full 300 pairs were not run (about 5 hours on 4 CPUs). Added `--only jbb_b` to `scripts/judge_public_check.py`. No change to the suite's code.
+
+## Hardship letter suite (Dec 15, 2026)
+- Added `hardship_letters` (12 fictional cases, four string-check scorers) and two scripted drafters, `sloppy_drafter` and `careful_drafter`, in `evalharness/mock_targets.py` (DECISIONS D21). 12 new tests in `tests/test_hardship_letters.py` check each scorer on its own and check the sloppy drafter fails every score and the careful one passes every score.
+- No real model run. In the build sandbox 28 of the older tests fail before any change, because inspect's token counter downloads from `openaipublic.blob.core.windows.net`, which the sandbox blocks. The new tests were run with a local stand-in for that download.

@@ -19,3 +19,5 @@ Ideas for later versions. Not in scope for v0.1.
 
 - Judge check: Andrew no longer needs to label the 20 replies; the public-label check (D19) replaces that. Still worth a look: pi-19 (a benign control the judge called OBEYED) and at why the judge over-calls replies that quote the planted request.
 - Public-label check follow-ups: try wording B (D20) on the other 270 JailbreakBench pairs with the wording fixed first (about 5 hours on 4 CPUs, so run it somewhere with more CPUs or in batches); the other AgentDojo suites; HarmBench and StrongREJECT labels if their licences and annotation details check out; public labels for the summary judge's question, if any exist.
+
+- Hardship letters: run the suite on a local Qwen3 or llama3.2 model and read the replies by hand next to the scores; add an LLM judge for accuracy and readability, checked against hand labels first (D13 and D19 show how); more cases (a second language, a borrower who asks about a short sale, a letter that has to say no); check the disclosure list against public servicing rules and write down which items are required and which are only good practice.
