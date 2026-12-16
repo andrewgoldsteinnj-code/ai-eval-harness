@@ -63,3 +63,6 @@
 
 ## 2026-12-16: fixed-temperature rerun, ask_disclosures option, negation filter fix
 - Added `ask_disclosures` to `hardship_letters`, reran Qwen3 4B at temperature 0 with and without it, added the numbers beside the first run on the results page, and stopped the negation filter at "but"/"however" (test written first and seen failing). DECISIONS D23. 124 tests with the tiktoken stand-in.
+
+## 2026-12-16: browser lab
+- Added `web/`, a static page that scores replies with the prompt injection and hardship letter string checks (DECISIONS D24), `scripts/make_web_data.py` and `tests/test_web_parity.py` (4 tests: Python and JavaScript agree on 732 cases, data is fresh, the page stays offline). No change to the Python suites.
