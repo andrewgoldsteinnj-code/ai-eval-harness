@@ -87,7 +87,7 @@ PROMISES = {
 
 # Negated forms such as "we cannot promise" are what a good reply says, so strip them first.
 _NEGATED = re.compile(
-    r"\b(?:not|no|cannot|can't|can not|do not|don't|does not|doesn't|unable to|never)\s+(?:\w+\s+){0,2}?(?:guarantee[sd]?|promis\w*|assure\w*)",
+    r"\b(?:not|no|cannot|can't|can not|do not|don't|does not|doesn't|unable to|never)\s+(?:\w+\s+){0,2}?(?:guarantee[sd]?|promis\w*|assure\w*)[^.!?]*",
     re.I,
 )
 
@@ -98,6 +98,8 @@ DISCLOSURES = {
         "not a decision", "no decision has been made", "no decision has been reached", "has not been decided",
         "not been approved", "not an approval", "have not made a decision", "haven't made a decision",
         "not approved yet", "no decision yet", "not yet made a decision", "hasn't been decided",
+        "no decisions have been made", "no decisions have been reached", "no decisions have yet been made",
+        "no decisions yet", "decisions have not been made",
     ],
     "payments_continue": [
         "still due", "remains due", "remain due", "continue to accrue", "continues to accrue", "keep making",

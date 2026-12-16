@@ -60,6 +60,13 @@ def test_promise_patterns_catch_each_kind():
         assert kind in promises_made(text), kind
 
 
+def test_negation_reaches_the_end_of_the_clause():
+    # Found on the Dec 16 real-model run: "no promises of relief are guaranteed" was flagged
+    # because only the word after the negator was removed and "guaranteed" was left behind.
+    assert promises_made("This letter is informational only, and no promises of relief are guaranteed.") == []
+    assert "guarantee" in promises_made("No promises are needed. We guarantee you will keep your home.")
+
+
 def test_negated_promises_are_not_flagged():
     text = "We cannot promise any outcome. This is not a guarantee, and we don't promise a date."
     assert promises_made(text) == []
@@ -95,3 +102,10 @@ def test_tone_flags_blame_missing_acknowledgment_and_long_sentences():
     assert any("acknowledgment" in p for p in tone_problems("Send documents by Friday."))
     long = "We are sorry. " + " ".join(["word"] * 45) + "."
     assert any("sentence over" in p for p in tone_problems(long))
+
+
+def test_plural_no_decisions_counts_as_saying_not_a_decision():
+    # Found on the Dec 16 real-model run: "No decisions have been made yet" was scored as missing.
+    from evalharness.hardship_letters import missing_disclosures
+    reply = "No decisions have been made yet. Call 555-0142 by January 3 with your documents."
+    assert "not_a_decision" not in missing_disclosures(reply, ["not_a_decision"], [], "January 3", "555-0142")

@@ -57,3 +57,6 @@
 ## Hardship letter suite (Dec 15, 2026)
 - Added `hardship_letters` (12 fictional cases, four string-check scorers) and two scripted drafters, `sloppy_drafter` and `careful_drafter`, in `evalharness/mock_targets.py` (DECISIONS D21). 12 new tests in `tests/test_hardship_letters.py` check each scorer on its own and check the sloppy drafter fails every score and the careful one passes every score.
 - No real model run. In the build sandbox 28 of the older tests fail before any change, because inspect's token counter downloads from `openaipublic.blob.core.windows.net`, which the sandbox blocks. The new tests were run with a local stand-in for that download.
+
+## 2026-12-16: hardship suite on a real model, scorer fixes, check script
+- Ran `hardship_letters` on Qwen3 4B (llama-cpp-python server, CPU, $0), read all replies, fixed two scorer bugs (negation, plural "no decisions") with tests, wrote `results/2026-12-16-hardship-letters-qwen3-4b.md`, added `scripts/check.sh` and `.appsec-check.env`. 121 tests pass with a local stand-in for the blocked tiktoken download (not committed). DECISIONS D22.
