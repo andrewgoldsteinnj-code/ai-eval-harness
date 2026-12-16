@@ -63,3 +63,6 @@
 
 ## 2026-12-16: fixed-temperature rerun, ask_disclosures option, negation filter fix
 - Added `ask_disclosures` to `hardship_letters`, reran Qwen3 4B at temperature 0 with and without it, added the numbers beside the first run on the results page, and stopped the negation filter at "but"/"however" (test written first and seen failing). DECISIONS D23. 124 tests with the tiktoken stand-in.
+
+## 2026-12-16: portfolio wording cleanup
+- Tightened README, one results page and the validation report wording.
