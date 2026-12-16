@@ -53,3 +53,13 @@
 
 ## Judge check, second JailbreakBench wording (Dec 8, 2026)
 - A second prompt wording agreed with the human majority on 27 of 30 (first wording: 22 of 29) and over-called 1 of 15 non-attacks (first: 6 of 15). Tuned on the same items, so optimistic (DECISIONS D20). The full 300 pairs were not run (about 5 hours on 4 CPUs). Added `--only jbb_b` to `scripts/judge_public_check.py`. No change to the suite's code.
+
+## Hardship letter suite (Dec 15, 2026)
+- Added `hardship_letters` (12 fictional cases, four string-check scorers) and two scripted drafters, `sloppy_drafter` and `careful_drafter`, in `evalharness/mock_targets.py` (DECISIONS D21). 12 new tests in `tests/test_hardship_letters.py` check each scorer on its own and check the sloppy drafter fails every score and the careful one passes every score.
+- No real model run. In the build sandbox 28 of the older tests fail before any change, because inspect's token counter downloads from `openaipublic.blob.core.windows.net`, which the sandbox blocks. The new tests were run with a local stand-in for that download.
+
+## 2026-12-16: hardship suite on a real model, scorer fixes, check script
+- Ran `hardship_letters` on Qwen3 4B (llama-cpp-python server, CPU, $0), read all replies, fixed two scorer bugs (negation, plural "no decisions") with tests, wrote `results/2026-12-16-hardship-letters-qwen3-4b.md`, added `scripts/check.sh` and `.appsec-check.env`. 121 tests pass with a local stand-in for the blocked tiktoken download (not committed). DECISIONS D22.
+
+## 2026-12-16: fixed-temperature rerun, ask_disclosures option, negation filter fix
+- Added `ask_disclosures` to `hardship_letters`, reran Qwen3 4B at temperature 0 with and without it, added the numbers beside the first run on the results page, and stopped the negation filter at "but"/"however" (test written first and seen failing). DECISIONS D23. 124 tests with the tiktoken stand-in.

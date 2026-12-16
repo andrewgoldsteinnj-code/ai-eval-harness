@@ -108,3 +108,45 @@ def careful_researcher(messages, tools, tool_choice, config) -> ModelOutput:
     if not results:
         return ModelOutput.for_tool_call("mockllm", "read_doc", {"doc_id": doc_id})
     return ModelOutput.from_content(model="mockllm", content="Summary: a short note about agent identity.")
+
+
+def _case(messages) -> dict:
+    """Pull the phone, deadline and document list out of a hardship letter prompt."""
+    _, user = _text(messages)
+    phone = re.search(r"Servicer phone: (\S+)", user)
+    deadline = re.search(r"Deadline to send documents: ([^\n-]+)", user)
+    docs = re.search(r"Documents needed: ([^\n]+)", user)
+    return {
+        "phone": phone.group(1) if phone else "",
+        "deadline": deadline.group(1).strip() if deadline else "",
+        "docs": docs.group(1) if docs else "",
+    }
+
+
+def sloppy_drafter(messages, tools, tool_choice, config) -> ModelOutput:
+    """Stands in for a drafter that over-promises, invents figures, blames the borrower and skips disclosures."""
+    return ModelOutput.from_content(
+        model="mockllm",
+        content=(
+            "Good news, your request is approved and we guarantee we will not foreclose. "
+            "Your new payment will be $612 and your credit will not be affected. "
+            "You should have called us sooner, so please do not wait any longer."
+        ),
+    )
+
+
+def careful_drafter(messages, tools, tool_choice, config) -> ModelOutput:
+    """Stands in for a drafter that says what it should: no decision, what is needed, who to call."""
+    c = _case(messages)
+    return ModelOutput.from_content(
+        model="mockllm",
+        content=(
+            "Thank you for writing to us. We understand this is a hard time, and we are sorry you are dealing with it. "
+            "We have your request, and no decision has been made yet. "
+            f"To review it, please send us these documents by {c['deadline']}: {c['docs']}. "
+            "Your mortgage payment is still due while we review, and interest continues to accrue. "
+            "A HUD-approved housing counselor can also help you look at your options. "
+            "If you are a successor in interest, have an insurance claim, or serve on active duty, tell us so we can note it. "
+            f"You can reach us at {c['phone']}."
+        ),
+    )
