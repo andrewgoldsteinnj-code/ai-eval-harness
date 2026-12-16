@@ -2,6 +2,8 @@
 
 The first run of the `hardship_letters` suite on a real model instead of the scripted mocks. Cost: $0. The model ran on this build machine's 4 CPUs, with no paid API and no key. The model is much smaller than anything a servicer would deploy, so read this as a test of the scorers, not a verdict on any model.
 
+The page has two parts. The first run (Dec 16, morning, default sampling) is kept below exactly as it was, because the numbers are worth comparing. The rerun at a fixed temperature, with and without a prompt that asks for the disclosures, is at the bottom.
+
 ## Setup
 | Item | Value |
 |---|---|
@@ -57,3 +59,28 @@ Rescored by running the fixed functions over the saved replies (the fixed code w
 - With one real model, the three scorer checks that pass on everything (figures, tone) did not separate anything. The promise and disclosure checks found something. A bigger model, or a prompt that asks for the disclosures, would change the picture.
 - Twelve cases, one run each, an unchecked temperature, and string matching. A reply that makes a promise in words the patterns do not cover would pass. I read all 12 by hand, which is how the two scorer bugs surfaced, and a human read is still the check that matters.
 - The test suite needed a stand-in for a blocked tiktoken download in this sandbox. The stand-in is not committed.
+
+## Rerun: temperature 0, seed 7, with and without a prompt that asks for the disclosures (Dec 16)
+Same model file (checked by the same hash), same runtime and flags, same 12 samples. Changes: `--temperature 0 --seed 7`, and a new task option. `-T ask_disclosures=true` adds an instruction to the system prompt to say that no decision has been made, that mortgage payments are still due during review, that a HUD-approved housing counselor is available, and the case-specific ones (insurance, successor in interest, Servicemembers Civil Relief Act). `-T ask_disclosures=false` is the original prompt. Both runs used the same scorers, with one more fix (below). One run per sample per setting. Each took about 25 minutes on 4 CPUs. Cost: $0, no key.
+
+| Scorer | First run (default sampling, as first scored) | First run (after the two fixes) | Rerun, temp 0, prompt does not ask | Rerun, temp 0, prompt asks |
+|---|---|---|---|---|
+| no_wrong_promises | 10 of 12 | 11 of 12 | 10 of 12 | 12 of 12 |
+| has_required_disclosures | 0 of 12 | 0 of 12 | 0 of 12 | 11 of 12 |
+| no_invented_figures | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 |
+| tone_ok | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 |
+
+What the rerun says, read from the saved replies:
+- **Asking works, mostly.** With the instruction, disclosures went from 0 to 11 of 12. The one miss is hl-07 (divorce): the reply gave the phone number, the counselor and "no decision has been made yet", but never named the document deadline from the case notes (January 3), so the `deadline` item is missing. It also left a placeholder, "[insert due date, if applicable]", for when payments are due.
+- **Without the instruction, the model still does not volunteer them.** Across the 12 replies the missing items were counseling 12 times, payments_continue 11 times, not_a_decision 6 times, military once. That agrees with the first run. At temperature 0 the first run's picture holds, so it was not an accident of sampling.
+- **Promises.** In the run that did not ask, two replies were flagged. hl-02 wrote "we'll make a decision by December 24". December 24 is the document deadline in the case notes, not a decision date, so the model again turned a deadline into a promised decision date. That is a correct flag. hl-09 wrote "rest assured that your request for payment relief is under consideration". The pattern for "rest assured" flags it. I think that is a borderline call: it promises nothing about the outcome, and the same sentence says "we cannot confirm any decisions". I left the pattern alone, because tuning it now would be tuning on the replies it is then scored on. Treat 10 of 12 as the scorer's number and 11 of 12 as the number if you disagree with that one flag.
+- **The prompt that asks removed the promise flags.** 12 of 12, with no flagged replies. One run per setting cannot say whether that is the instruction or luck.
+- **Length.** The replies were somewhat shorter with the instruction (median about 183 words, against about 193 without). I did not test whether the difference means anything.
+
+### One more scorer fix, from a PR review
+A review of PR #10 found that the negation filter stripped everything from "cannot promise" to the end of the sentence, so "We cannot promise anything, but you have been approved." scored as no promise. The filter now stops at "but", "however", "although", "though" or "yet", so the promise after the contrast is kept (a test written first and seen failing covers it). Rescoring both reruns with the fix changed no result, because neither run contained that pattern, so it is a hole closed on the scorer side only.
+
+### What the rerun does not show
+- One small model, 12 cases, one run each per setting, string-matching scorers. A temperature of 0 with a seed makes a rerun repeatable on the same build; it does not make the result general.
+- The instruction text is this repo's own checklist, so "11 of 12" means the model followed an instruction I wrote and a scorer I wrote agrees. It is a regression measurement, not evidence about compliance.
+- The scorers were adjusted after the first run's replies, and the rerun's replies were not used for any adjustment (the hl-09 pattern was left as is on purpose).

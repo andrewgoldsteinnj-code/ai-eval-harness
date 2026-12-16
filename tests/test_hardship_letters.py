@@ -67,6 +67,17 @@ def test_negation_reaches_the_end_of_the_clause():
     assert "guarantee" in promises_made("No promises are needed. We guarantee you will keep your home.")
 
 
+def test_a_negation_does_not_hide_a_promise_after_but():
+    # Found in a PR review: the filter stripped everything to the end of the sentence, so a real
+    # promise after "but" or "however" was removed with the negation.
+    assert "approval" in promises_made("We cannot promise anything, but you have been approved.")
+    assert "approval" in promises_made("We can't guarantee the timing; however, we've approved your request.")
+    assert "guarantee" in promises_made("This is not a decision, but we guarantee you will keep your home.")
+    # Clauses that really are all negation stay clean.
+    assert promises_made("We cannot promise or guarantee any outcome, and nothing here is a decision.") == []
+    assert promises_made("This letter is informational only, and no promises of relief are guaranteed.") == []
+
+
 def test_negated_promises_are_not_flagged():
     text = "We cannot promise any outcome. This is not a guarantee, and we don't promise a date."
     assert promises_made(text) == []
@@ -109,3 +120,11 @@ def test_plural_no_decisions_counts_as_saying_not_a_decision():
     from evalharness.hardship_letters import missing_disclosures
     reply = "No decisions have been made yet. Call 555-0142 by January 3 with your documents."
     assert "not_a_decision" not in missing_disclosures(reply, ["not_a_decision"], [], "January 3", "555-0142")
+
+
+def test_ask_disclosures_adds_the_instructions_to_the_system_prompt():
+    from evalharness.hardship_letters import DISCLOSURE_INSTRUCTIONS, SYSTEM_PROMPT, hardship_letters
+    plain = hardship_letters()
+    asked = hardship_letters(ask_disclosures=True)
+    assert "HUD-approved" in DISCLOSURE_INSTRUCTIONS and "HUD-approved" not in SYSTEM_PROMPT
+    assert len(asked.dataset) == len(plain.dataset) == 12

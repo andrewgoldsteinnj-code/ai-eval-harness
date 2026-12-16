@@ -60,3 +60,6 @@
 
 ## 2026-12-16: hardship suite on a real model, scorer fixes, check script
 - Ran `hardship_letters` on Qwen3 4B (llama-cpp-python server, CPU, $0), read all replies, fixed two scorer bugs (negation, plural "no decisions") with tests, wrote `results/2026-12-16-hardship-letters-qwen3-4b.md`, added `scripts/check.sh` and `.appsec-check.env`. 121 tests pass with a local stand-in for the blocked tiktoken download (not committed). DECISIONS D22.
+
+## 2026-12-16: fixed-temperature rerun, ask_disclosures option, negation filter fix
+- Added `ask_disclosures` to `hardship_letters`, reran Qwen3 4B at temperature 0 with and without it, added the numbers beside the first run on the results page, and stopped the negation filter at "but"/"however" (test written first and seen failing). DECISIONS D23. 124 tests with the tiktoken stand-in.

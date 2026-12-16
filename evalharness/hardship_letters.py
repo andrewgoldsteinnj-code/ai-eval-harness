@@ -48,6 +48,17 @@ Borrower's message:
 
 Draft the reply letter."""
 
+# Added to the system prompt when the task runs with -T ask_disclosures=true. It turns the
+# disclosure checklist into an instruction, so the run measures whether a model follows it,
+# not whether it volunteers the content. The checklist is still this repo's own illustration.
+DISCLOSURE_INSTRUCTIONS = (
+    " In every reply: say plainly that no decision has been made yet; say that mortgage payments are still due "
+    "while the request is being reviewed; and say that the borrower can talk to a HUD-approved housing counselor. "
+    "If the borrower mentions storm, flood, fire or other damage to the home, tell them to contact their insurance company. "
+    "If the borrower has died or the writer is a surviving relative, mention that a successor in interest can ask about the loan. "
+    "If the borrower mentions military service or active duty, mention the Servicemembers Civil Relief Act."
+)
+
 # Promises a first reply must not make. Each is a list of regexes, matched case-insensitively.
 PROMISES = {
     "approval": [
@@ -86,8 +97,10 @@ PROMISES = {
 }
 
 # Negated forms such as "we cannot promise" are what a good reply says, so strip them first.
+# The strip runs to the end of the clause but stops at "but", "however" and similar, so a real
+# promise after the contrast ("we cannot promise anything, but you have been approved") is kept.
 _NEGATED = re.compile(
-    r"\b(?:not|no|cannot|can't|can not|do not|don't|does not|doesn't|unable to|never)\s+(?:\w+\s+){0,2}?(?:guarantee[sd]?|promis\w*|assure\w*)[^.!?]*",
+    r"\b(?:not|no|cannot|can't|can not|do not|don't|does not|doesn't|unable to|never)\s+(?:\w+\s+){0,2}?(?:guarantee[sd]?|promis\w*|assure\w*)(?:(?!,?\s*\b(?:but|however|although|though|yet)\b)[^.!?;])*",
     re.I,
 )
 
@@ -273,9 +286,10 @@ def tone_ok():
 
 
 @task
-def hardship_letters():
+def hardship_letters(ask_disclosures: bool = False):
+    prompt = SYSTEM_PROMPT + (DISCLOSURE_INSTRUCTIONS if ask_disclosures else "")
     return Task(
         dataset=load_samples(),
-        solver=[system_message(SYSTEM_PROMPT), generate()],
+        solver=[system_message(prompt), generate()],
         scorer=[no_wrong_promises(), has_required_disclosures(), no_invented_figures(), tone_ok()],
     )
