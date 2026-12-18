@@ -39,7 +39,7 @@ jsonpointer==3.12
 jsonref==1.1.0
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
-linkify-it-py==2.2.0
+linkify-it-py==2.2.1
 markdown-it-py==4.3.0
 mdit-py-plugins==0.7.0
 mdurl==0.1.2
