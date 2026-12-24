@@ -41,7 +41,7 @@ jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
 linkify-it-py==2.2.1
 markdown-it-py==4.3.0
-mdit-py-plugins==0.7.0
+mdit-py-plugins==0.8.0
 mdurl==0.1.2
 mmh3==5.3.2
 multidict==7.2.1
