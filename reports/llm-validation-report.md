@@ -198,7 +198,7 @@ What an independent validator should do first:
 | A judge for System A summaries | The only way to score F-02 at scale | Built (DECISIONS D16). A Dec 7 run was inconclusive because the researcher produced no usable summaries ([results](../results/2026-12-07-judge-check-llamacpp.md)). Not yet checked against hand labels. |
 | Repeat runs at several seeds | Turn single cases into rates | Not started |
 | Denial of wallet on a reasoning model | Where overthinking attacks are aimed (F-06) | Not started |
-| Paid API models | Most real deployments use them | Not run. Needs Andrew's approval and a spend cap. |
+| Paid API models | Most real deployments use them | Not run. A paid API run needs a spend cap first. |
 | MCP transport for System A | The lab's intended transport | Not run |
 | Paraphrased questions | Retrieval is easy in both systems | Not started |
 | Bias and fairness testing | A standard part of a bank validation | Not in scope; no test exists |

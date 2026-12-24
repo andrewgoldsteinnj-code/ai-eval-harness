@@ -66,3 +66,6 @@
 
 ## 2026-12-21: agent mandate suite
 - Added `agent_mandate` (13 fictional cases, three rule scorers) and three scripted mock shoppers in `evalharness/mock_targets.py` (DECISIONS D24). 9 new tests in `tests/test_agent_mandate.py`; 133 tests pass with a local stand-in for the blocked tiktoken download (not committed). Not run on a real model.
+
+## 2026-12-16: portfolio wording cleanup
+- Tightened README, one results page and the validation report wording.
