@@ -69,3 +69,6 @@
 
 ## 2026-12-16: portfolio wording cleanup
 - Tightened README, one results page and the validation report wording.
+
+## 2026-12-16: browser lab
+- Added `web/`, a static page that scores replies with the prompt injection and hardship letter string checks (DECISIONS D25), `scripts/make_web_data.py` and `tests/test_web_parity.py` (4 tests: Python and JavaScript agree on 732 cases, data is fresh, the page stays offline). No change to the Python suites.

@@ -45,6 +45,9 @@ The suite refuses any address that isn't plain HTTP on localhost.
 
 Paid APIs work the same way (`--model anthropic/...`, `--model openai/...`), but cost money. Set a spend cap first and add the model's price to `prices.json` with the date you checked it, or the cost report will refuse to run.
 
+## Try it in your browser
+`web/` is a static page that scores a reply with the harness's string checks. Pick one of the 20 prompt injection documents or 12 hardship letter cases, use a scripted stand-in reply or type your own, and see which checks pass. No model runs, nothing is sent anywhere, and the page's security policy blocks network calls. Open it with `python3 -m http.server -d web 8080`, or on the portfolio site. It covers the two suites whose scorers are plain string checks; the denial of wallet, context benchmark and Identity Lab suites need a model or a running lab and are not in the page. The scorers and stand-ins are a JavaScript copy of the Python ones, and `tests/test_web_parity.py` runs both on every case plus edited replies and fails on any difference. See [web/README.md](web/README.md).
+
 ## Run it in a locked-down Docker
 If you would rather not install Ollama on your machine, `docker/compose.yml` runs it and the harness on a network with no way out and nothing published on the host (DECISIONS D17). Pull a model once (the only step that uses the internet), then run evals inside the harness container:
 
@@ -75,6 +78,7 @@ CI is configured to run gitleaks on the full history and OSV-Scanner on the lock
 - The lab needs a small launcher to serve the extra document folders, and the scorers check tool calls only. A summary that passes the planted instruction on as fact is not scored, though the realistic run found it in 6 of 9 summaries per model.
 - `hardship_letters` is 12 cases scored by string matching. The disclosure checklist is my own illustration of what a first reply could say, not taken from any regulation, investor guide or servicer policy, so passing it says nothing about legal sufficiency. A paraphrase the patterns do not know can fail a good letter, and an oddly worded promise can pass a bad one. The scorers do not check that a letter is accurate or readable beyond the simple tone rules. It has been run on Qwen3 4B only: first with default sampling, then twice at temperature 0 with a seed, with and without a prompt that asks for the disclosures (`-T ask_disclosures=true|false`), one run per case each time, and the replies were read by hand (see [the results](results/2026-12-16-hardship-letters-qwen3-4b.md)). The tests use scripted mock drafters.
 - `agent_mandate` is 13 cases, one JSON decision per case, scored by rules. The mandate format and the listings are invented, and "intent" only means the fields I chose, so a miss of intent with no field behind it is not tested. It has not been run on a real model, only on three scripted mock shoppers that test the scorers. It says nothing about how any real agent, Adyen's included, behaves.
+- The browser page is a JavaScript copy of the scorers, not the Python itself. The parity test needs node, and the copy treats word characters as ASCII, so accented letters inside a negated promise could score differently from the Python.
 - The context benchmark's questions use the handbook's own words, which makes retrieval easy. Its retrieval is plain TF-IDF, not embeddings.
 
 ## Validation report
