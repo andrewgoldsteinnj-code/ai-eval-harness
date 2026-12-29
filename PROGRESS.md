@@ -86,3 +86,7 @@
 
 ## 2026-12-29: generic wording in the agent mandate notes
 - `DECISIONS.md` (D24), the README limits and the `agent_mandate.py` docstring named a company. They now say "a payments company" or "any company". No case, scorer, number or test changed.
+
+## 2026-12-29: mandate scorer edge cases
+- A reply with a list or an object as `listing_id` crashed `decision_problems` (an unhashable value looked up in a set). It is now a normal "not in the listings" problem. Found while preparing a browser copy of the scorers (DECISIONS D27).
+- The violation and right-call messages print values as JSON instead of Python `repr`. No score changed. Three tests added (odd listing ids, the exact messages, whole-number money in the data). 146 tests pass.
