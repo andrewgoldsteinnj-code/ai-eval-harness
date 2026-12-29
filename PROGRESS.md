@@ -80,3 +80,6 @@
 - Rechecked the ATLAS and OWASP IDs the README cites. AML.T0056 is not in ATLAS release 2026.12; the release 2026.10 changelog says AML.T0085.003 (System Instructions) was moved from it, so the README and DECISIONS now cite AML.T0085.003. The other IDs are unchanged.
 - README: six suites and 93 cases. It still said five and 80 after `agent_mandate` was added.
 - Removed a `.venv` symlink to a local folder that the browser lab PR had committed. `.gitignore` now ignores `.venv` as a folder or a link, and two tests in `tests/test_repo_hygiene.py` check both (written first, both failed).
+
+## 2026-12-29: validation report correction
+- `reports/llm-validation-report.md` said the image attack A8 is stopped only by the link filter. The app's code, its test and its committed attack table show the contact-change guard also stops it, on its own. Sentence fixed and a dated note added to the version row. No result changed.
