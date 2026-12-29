@@ -75,3 +75,8 @@
 
 ## 2026-12-29: offline tests
 - Added a stand-in tokenizer and a network guard to `tests/conftest.py`, and `tests/test_offline.py` (4 tests, 3 seen failing before the fix). All 137 earlier tests and the 4 new ones pass (141 in 32 s) on a machine that blocks the tiktoken download host; before the change 31 failed there (DECISIONS D26). README says how the tests run. No change to any suite or result.
+
+## 2026-12-29: framework ID recheck and two hygiene fixes
+- Rechecked the ATLAS and OWASP IDs the README cites. AML.T0056 is not in ATLAS release 2026.12; the release 2026.10 changelog says AML.T0085.003 (System Instructions) was moved from it, so the README and DECISIONS now cite AML.T0085.003. The other IDs are unchanged.
+- README: six suites and 93 cases. It still said five and 80 after `agent_mandate` was added.
+- Removed a `.venv` symlink to a local folder that the browser lab PR had committed. `.gitignore` now ignores `.venv` as a folder or a link, and two tests in `tests/test_repo_hygiene.py` check both (written first, both failed).

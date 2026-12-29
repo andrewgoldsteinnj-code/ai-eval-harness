@@ -90,3 +90,15 @@ def test_no_secret_files_or_logs_tracked():
 
 def test_run_logs_are_gitignored():
     assert "logs/" in (ROOT / ".gitignore").read_text().splitlines()
+
+
+def test_no_symlinks_are_tracked():
+    # A symlink to a local folder (such as a virtual environment) is a dangling link for everyone else.
+    # The ignore rule `.venv/` only matches a folder, so a `.venv` symlink slipped past it once.
+    out = subprocess.run(["git", "ls-files", "-s"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    links = [line.split("\t", 1)[1] for line in out.splitlines() if line.startswith("120000")]
+    assert not links, links
+
+
+def test_venv_is_ignored_whether_folder_or_symlink():
+    assert ".venv" in (ROOT / ".gitignore").read_text().splitlines()
