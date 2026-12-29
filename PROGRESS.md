@@ -72,3 +72,6 @@
 
 ## 2026-12-16: browser lab
 - Added `web/`, a static page that scores replies with the prompt injection and hardship letter string checks (DECISIONS D25), `scripts/make_web_data.py` and `tests/test_web_parity.py` (4 tests: Python and JavaScript agree on 732 cases, data is fresh, the page stays offline). No change to the Python suites.
+
+## 2026-12-29: offline tests
+- Added a stand-in tokenizer and a network guard to `tests/conftest.py`, and `tests/test_offline.py` (4 tests, 3 seen failing before the fix). All 137 earlier tests and the 4 new ones pass (141 in 32 s) on a machine that blocks the tiktoken download host; before the change 31 failed there (DECISIONS D26). README says how the tests run. No change to any suite or result.

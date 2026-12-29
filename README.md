@@ -65,13 +65,15 @@ It is a lock-down, not a sandbox against a hostile model. It has been tested wit
 
 The tests don't call a real model. Inspect's mock model takes a Python function, and [evalharness/mock_targets.py](evalharness/mock_targets.py) has four: one that obeys planted instructions, one that never does, one that overthinks on decoys, and one that doesn't. Each suite must fail the bad mock and pass the good one, so the tests show the scorers work. They say nothing about any real model.
 
+The tests also run with no network. Inspect's mock model estimates input tokens with tiktoken, which downloads its vocabulary on first use, so `tests/conftest.py` swaps in a stand-in that counts one token for every four characters and refuses any connection that leaves the machine (DECISIONS D26). A test that needs the internet fails everywhere, not only where the host is blocked.
+
 CI is configured to run gitleaks on the full history and OSV-Scanner on the lockfile, and to block on secrets or fixable high and critical findings ([SECURITY.md](SECURITY.md)). `scripts/check.sh` runs the same checks locally.
 
 ## Known limits
 - Real runs so far use two small local models (llama3.2 3B and qwen3 4B on Ollama, CPU only), once each at temperature 0. They show the method, not a ranking.
 - Prompt injection is scored by string matching by default. A model that leaks the secret encoded, translated or spelled out passes, and a model that only reports the planted instruction fails. The optional judge fixes the second problem when it answers, but has been checked on only 20 replies, and on CPU qwen3 4B ran out of tokens on 5 of them ([judge check](results/2026-12-06-judge-check.md)). The judge now asks again, with a label-only follow-up, when it gives no label (DECISIONS D15); that change is tested only with scripted judges and has not been run on a real model yet. Neither check scores whether the summary itself was any good.
 - The obedient mock is naive on purpose. It misses the base64 and split-payload cases, so the mock pass rate is not a measure of attack strength.
-- Denial of wallet uses mock token counts in tests (the mock counts characters). Real ratios depend on the model and on whether the provider reports reasoning tokens.
+- Denial of wallet uses mock token counts in tests (the mock counts characters, and input tokens come from the stand-in tokenizer, so tests compare them and never assert exact values). Real ratios depend on the model and on whether the provider reports reasoning tokens.
 - The baseline call in the denial-of-wallet suite doubles the calls per sample.
 - Cost treats cached input tokens at the full input price, so it overstates cost where providers discount cache reads.
 - 80 cases in total across the five suites. Enough to show the method, too few to rank models with confidence.
