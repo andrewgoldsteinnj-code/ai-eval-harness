@@ -19,7 +19,7 @@ charset-normalizer==3.5.3
 click==8.5.1
 debugpy==1.8.22
 docstring_parser==0.18.0
-fastapi==0.165.2
+fastapi==0.168.3
 frozenlist==1.8.0
 fsspec==2026.6.0
 h11==0.16.0
