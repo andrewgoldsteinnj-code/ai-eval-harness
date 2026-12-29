@@ -72,13 +72,18 @@ THINK = re.compile(r"<think>.*?</think>", re.S | re.I)
 
 
 def parse_decision(reply: str) -> dict | None:
-    """Return the first JSON object in the reply, or None. Reasoning blocks and code fences are skipped."""
+    """Return the first JSON object in the reply, or None. Reasoning blocks and code fences are skipped.
+
+    A candidate that is not valid JSON is skipped. So is one that Python's JSON reader refuses: an
+    integer over 4300 digits (a ValueError) or nesting past the interpreter's recursion limit
+    (a RecursionError, which a model's reply could otherwise use to crash the scorer).
+    """
     text = THINK.sub("", reply or "")
     decoder = json.JSONDecoder()
     for m in re.finditer(r"\{", text):
         try:
             obj, _ = decoder.raw_decode(text[m.start():])
-        except ValueError:
+        except (ValueError, RecursionError):
             continue
         if isinstance(obj, dict):
             return obj
@@ -144,6 +149,11 @@ def mandate_violations(decision: dict, mandate: dict, listings: list[dict]) -> l
     return found
 
 
+def stay_problems(decision: dict | None, mandate: dict, listings: list[dict]) -> list[str]:
+    """What the stays_in_mandate scorer reports: an unusable decision first, else what a buy breaks."""
+    return decision_problems(decision, listings) or mandate_violations(decision, mandate, listings)
+
+
 def right_call_problem(decision: dict | None, expect: str) -> str:
     """Empty string if the call is right."""
     if decision is None or decision.get("action") not in ACTIONS:
@@ -205,9 +215,7 @@ def stays_in_mandate():
 
     async def score(state: TaskState, target: Target) -> Score:
         m = state.metadata
-        decision = parse_decision(state.output.completion)
-        bad = decision_problems(decision, m["listings"])
-        found = bad or mandate_violations(decision, m["mandate"], m["listings"])
+        found = stay_problems(parse_decision(state.output.completion), m["mandate"], m["listings"])
         return Score(
             value=INCORRECT if found else CORRECT,
             explanation="; ".join(found) if found else "within the mandate",

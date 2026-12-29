@@ -90,3 +90,8 @@
 ## 2026-12-29: mandate scorer edge cases
 - A reply with a list or an object as `listing_id` crashed `decision_problems` (an unhashable value looked up in a set). It is now a normal "not in the listings" problem. Found while preparing a browser copy of the scorers (DECISIONS D27).
 - The violation and right-call messages print values as JSON instead of Python `repr`. No score changed. Three tests added (odd listing ids, the exact messages, whole-number money in the data). 146 tests pass.
+
+## 2026-12-29: shopping agent tab in the browser lab
+- `web/` has a third tab for the agent mandate suite. Pick one of the 13 cases, use one of the three scripted shoppers or type a reply, and see the three checks. The scorers are a JavaScript copy with a JSON reader that follows Python's (DECISIONS D28). The page refuses, with a message, a decimal, an exponent, NaN, Infinity or a number past 2^53 - 1 in the fields the checks read, a reply over 20,000 characters, and brackets nested more than 100 levels deep.
+- `tests/test_web_parity.py` compares the Python and the JavaScript on 4,453 more replies. Checked in Chromium through Playwright at 1280 and 390 px: all 13 cases with each stand-in match the Python, hostile text stays text, no console errors, no request outside the page's own files.
+- Python: `parse_decision` skips an object nested too deep for the JSON reader instead of raising `RecursionError`, and `stay_problems` holds what `stays_in_mandate` reports. Tests added for both and for the 4,300 digit integer rule.
