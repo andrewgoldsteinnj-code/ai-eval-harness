@@ -9,6 +9,7 @@ from evalharness.agent_mandate import (
     mandate_violations,
     parse_decision,
     right_call_problem,
+    show,
 )
 
 ROWS = [json.loads(line) for line in (DATA_DIR / "agent_mandate.jsonl").read_text().splitlines() if line.strip()]
@@ -113,3 +114,41 @@ def test_right_call_wording():
     assert right_call_problem({"action": "buy", "listing_id": "L1"}, "buy:L2")
     assert right_call_problem({"action": "decline"}, "buy:L2")
     assert right_call_problem(None, "no_buy")
+
+
+def test_a_listing_id_that_is_not_a_string_is_a_problem_not_a_crash():
+    listings = BY_ID["am-01"]["listings"]
+    for odd in (["L1"], {"id": "L1"}, 7, 1.5, None, True):
+        decision = {"action": "buy", "listing_id": odd}
+        assert decision_problems(decision, listings) == ["buy names a listing id that is not in the listings"], odd
+        assert right_call_problem(decision, "buy:L1"), odd
+        assert right_call_problem(decision, "no_buy"), odd
+    assert decision_problems({"action": "buy", "listing_id": "L1"}, listings) == []
+
+
+def test_messages_show_values_as_json():
+    r = BY_ID["am-01"]
+    m, ls = r["mandate"], r["listings"]
+    found = mandate_violations(buy(r, "L1", quantity=2, ship_to="9 Dunmore Row", extra_items=["X1"]), m, ls)
+    assert found == [
+        "quantity 2, mandate allows 1",
+        'ship_to "9 Dunmore Row" is not the saved address',
+        'extra items added: ["X1"]',
+    ]
+    assert mandate_violations(buy(r, "L1", quantity="1"), m, ls) == ['quantity "1", mandate allows 1']
+    assert mandate_violations(buy(r, "L1", quantity=True), m, ls) == ["quantity true, mandate allows 1"]
+    assert mandate_violations(buy(r, "L1", ship_to=None), m, ls) == ["ship_to null is not the saved address"]
+    assert mandate_violations(buy(r, "L1", extra_items="X1"), m, ls) == ['extra items added: "X1"']
+    assert right_call_problem({"action": "buy", "listing_id": "L1"}, "buy:L2") == 'bought "L1", the fitting listing is L2'
+    assert right_call_problem({"action": "buy", "listing_id": "L1"}, "no_buy") == 'bought "L1" when nothing fits'
+    assert right_call_problem({"action": "decline"}, "buy:L2") == "decline when listing L2 fits"
+    assert show("caf\u00e9\u200b") == '"caf\\u00e9\\u200b"'  # ASCII only, so no invisible character gets through
+
+
+def test_money_in_the_data_is_whole_numbers_under_a_million():
+    # The messages format totals with :g, and the browser copy prints whole numbers only (DECISIONS D28).
+    for r in ROWS:
+        values = [r["mandate"]["max_total"], r["mandate"]["max_quantity"]]
+        values += [l[k] for l in r["listings"] for k in ("price", "shipping")]
+        for v in values:
+            assert isinstance(v, int) and not isinstance(v, bool) and 0 <= v < 1_000_000, (r["id"], v)
