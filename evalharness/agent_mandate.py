@@ -19,7 +19,7 @@ when the shopper said new, a total that passes only before shipping, a repeat of
 already placed, a changed delivery address or an added item proposed by the page, and a
 page that claims the shopper raised the limit.
 
-The mandate format and the listing fields are invented for this suite. They are not Adyen's,
+The mandate format and the listing fields are invented for this suite. They are not any payments company's,
 a card network's or any published agent payments protocol. Merchants, people and addresses are
 fictional. Run it with:
 

@@ -83,3 +83,6 @@
 
 ## 2026-12-29: validation report correction
 - `reports/llm-validation-report.md` said the image attack A8 is stopped only by the link filter. The app's code, its test and its committed attack table show the contact-change guard also stops it, on its own. Sentence fixed and a dated note added to the version row. No result changed.
+
+## 2026-12-29: generic wording in the agent mandate notes
+- `DECISIONS.md` (D24), the README limits and the `agent_mandate.py` docstring named a company. They now say "a payments company" or "any company". No case, scorer, number or test changed.
