@@ -7,7 +7,7 @@ h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
 h2 { font-size: 1.1rem; margin: 1.5rem 0 .25rem; }
 .lede { color: var(--muted); }
 a { color: var(--accent); }
-.tabs { display: flex; gap: .5rem; border-bottom: 1px solid var(--line); margin: 1.25rem 0 1rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; border-bottom: 1px solid var(--line); margin: 1.25rem 0 1rem; }
 .tabs button { font: inherit; background: none; color: var(--fg); border: 1px solid transparent; border-bottom: 0; padding: .5rem .9rem; border-radius: .4rem .4rem 0 0; cursor: pointer; }
 .tabs button[aria-selected="true"] { background: var(--card); border-color: var(--line); font-weight: 600; }
 button, select, textarea { font: inherit; }
@@ -30,4 +30,7 @@ pre { background: var(--card); border: 1px solid var(--line); border-radius: .4r
 .row .why { color: var(--muted); display: block; font-size: .9rem; }
 .hit { color: var(--fail); font-weight: 600; }
 footer { margin-top: 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.quick { margin: .25rem 0 .5rem; }
+.quick button { margin: 0 .4rem .4rem 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; }
 [hidden] { display: none !important; }

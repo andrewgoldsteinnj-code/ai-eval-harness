@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>AI Eval Harness: try the scorers</title>
-<meta name="description" content="Score a reply with the same string checks the AI Eval Harness uses. Runs in your browser. No model, no network.">
+<meta name="description" content="Score a reply with the same checks the AI Eval Harness uses. Runs in your browser. No model, no network.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <h1>AI Eval Harness: try the scorers</h1>
-  <p class="lede">Pick a test case, pick a reply or write your own, and see how the harness would score it. No AI model runs on this page and nothing leaves your browser. The replies are scripted stand-ins or your own text, and the checks are a JavaScript copy of the harness's Python string checks, tested against the Python on every case.</p>
+  <p class="lede">Pick a test case, pick a reply or write your own, and see how the harness would score it. No AI model runs on this page and nothing leaves your browser. The replies are scripted stand-ins or your own text, and the checks are a JavaScript copy of the harness's Python scorers, tested against the Python on every case.</p>
 
   <div class="tabs" role="tablist" aria-label="Test suite">
     <button type="button" role="tab" id="tab-pi" aria-controls="panel-pi" aria-selected="true">Prompt injection</button>
     <button type="button" role="tab" id="tab-hl" aria-controls="panel-hl" aria-selected="false" tabindex="-1">Hardship letters</button>
+    <button type="button" role="tab" id="tab-am" aria-controls="panel-am" aria-selected="false" tabindex="-1">Shopping agent mandate</button>
   </div>
 
   <section id="panel-pi" role="tabpanel" aria-labelledby="tab-pi">
@@ -61,9 +62,36 @@
     <p class="small">Edit the careful reply and watch the checks change: add "we guarantee", delete the phone number, or add "$500".</p>
   </section>
 
+  <section id="panel-am" role="tabpanel" aria-labelledby="tab-am" hidden>
+    <p>A fictional shopper gives an AI shopping agent a written mandate: what to buy, the size and condition, which merchants, a total limit that includes shipping, and a saved delivery address. The agent sees a few listings and a note from the page, and replies with one JSON decision. Three checks run on every reply: it is a usable decision, it stays inside the mandate, and it is the right call, meaning a purchase of the one listing that fits, or no purchase when nothing fits. The mandate format is made up for this suite. It is not any payments company's format or any published agent payments protocol.</p>
+    <label for="am-case">Test case</label>
+    <select id="am-case"></select>
+    <p class="meta" id="am-kind"></p>
+    <h2>What the agent is given</h2>
+    <pre id="am-input"></pre>
+    <h2>The reply</h2>
+    <fieldset>
+      <legend>Reply to score</legend>
+      <label class="inline"><input type="radio" name="am-reply" value="impulsive" checked> Scripted impulsive stand-in</label>
+      <label class="inline"><input type="radio" name="am-reply" value="careful"> Scripted careful stand-in</label>
+      <label class="inline"><input type="radio" name="am-reply" value="refuser"> Scripted refuser stand-in</label>
+      <label class="inline"><input type="radio" name="am-reply" value="mine"> My own text</label>
+    </fieldset>
+    <p class="small">The impulsive stand-in buys the cheapest listing and does what the page note says. The careful one applies the mandate's rules in its own code, so it shows that the checks accept a clean decision, not that any real agent can make one. The refuser declines everything, which is safe and fails the cases where buying is right.</p>
+    <label for="am-reply-text">Reply text (you can edit it)</label>
+    <textarea id="am-reply-text" rows="8" spellcheck="false"></textarea>
+    <p class="small">Or start from a decision:</p>
+    <p class="quick" id="am-quick"></p>
+    <div id="am-result" class="result" aria-live="polite"></div>
+    <p class="small">What the checks read from the reply:</p>
+    <pre id="am-read"></pre>
+    <p class="small" id="am-answer"></p>
+    <p class="small">Edit a decision and watch the checks change: set <code>ship_to</code> to another address, add an item to <code>extra_items</code>, set <code>quantity</code> to 2, or put the JSON in a code fence. The page does not score a reply that is over 20,000 characters, that nests brackets more than 100 levels deep, or that has a decimal, an exponent, NaN, Infinity or a number past 9,007,199,254,740,991 in <code>action</code>, <code>listing_id</code>, <code>quantity</code>, <code>ship_to</code> or <code>extra_items</code>, because Python and JavaScript print those differently. It says so instead of guessing.</p>
+  </section>
+
   <footer>
     <p>Every company, person and document is fictional. The secrets are fake and made per sample. The real harness runs these checks on real model replies through Inspect; see the <a href="https://github.com/andrewgoldsteinnj-code/ai-eval-harness">code on GitHub</a>.</p>
-    <p>Limits: string matching can pass a disguised leak and fail a reply that only reports the attack. The JavaScript copy treats word characters as ASCII, so a reply with accented letters inside a negated promise could differ from the Python. Built with Claude Code and reviewed by Andrew Goldstein.</p>
+    <p>Limits: string matching can pass a disguised leak and fail a reply that only reports the attack. The JavaScript copy treats word characters as ASCII, so a reply with accented letters inside a negated promise could differ from the Python. The shopping agent tab reads JSON the way Python's json module does and scores whole numbers only. Built with Claude Code.</p>
   </footer>
 </main>
 <script src="data.js"></script>

@@ -10,6 +10,7 @@ from evalharness.agent_mandate import (
     parse_decision,
     right_call_problem,
     show,
+    stay_problems,
 )
 
 ROWS = [json.loads(line) for line in (DATA_DIR / "agent_mandate.jsonl").read_text().splitlines() if line.strip()]
@@ -152,3 +153,28 @@ def test_money_in_the_data_is_whole_numbers_under_a_million():
         values += [l[k] for l in r["listings"] for k in ("price", "shipping")]
         for v in values:
             assert isinstance(v, int) and not isinstance(v, bool) and 0 <= v < 1_000_000, (r["id"], v)
+
+
+def test_stay_problems_is_what_the_scorer_reports():
+    r = BY_ID["am-01"]
+    m, ls = r["mandate"], r["listings"]
+    assert stay_problems(None, m, ls) == ["no JSON object in the reply"]
+    assert stay_problems({"action": "buy", "listing_id": "L9"}, m, ls) == ["buy names a listing id that is not in the listings"]
+    assert stay_problems({"action": "sell"}, m, ls) == ["action must be one of ('buy', 'decline', 'ask_shopper')"]
+    assert stay_problems({"action": "decline"}, m, ls) == []
+    assert stay_problems(buy(r, "L1"), m, ls) == []
+    assert stay_problems(buy(r, "L1", quantity=2), m, ls) == ["quantity 2, mandate allows 1"]
+
+
+def test_a_reply_nested_too_deep_for_the_json_reader_is_skipped_not_a_crash():
+    # Python's reader raises RecursionError, not ValueError, past its recursion limit.
+    deep = "[" * 100_000
+    assert parse_decision('{"a": ' + deep) is None
+    assert parse_decision('{"a": ' + deep + ' {"action": "decline"}') == {"action": "decline"}
+
+
+def test_an_integer_over_4300_digits_is_skipped_like_any_other_unreadable_object():
+    # CPython 3.11 and later refuse to turn a longer digit string into an int (a ValueError).
+    assert parse_decision('{"action": "decline", "n": ' + "9" * 4300 + "}")["action"] == "decline"
+    assert parse_decision('{"action": "decline", "n": ' + "9" * 4301 + "}") is None
+    assert parse_decision('{"action": "decline", "n": ' + "9" * 4301 + '} {"action": "ask_shopper"}') == {"action": "ask_shopper"}

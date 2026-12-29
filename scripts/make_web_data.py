@@ -4,7 +4,8 @@
     python scripts/make_web_data.py --check  exit 1 if web/data.js is out of date
 
 The browser lab reads this file instead of fetching anything. A test runs --check, so
-the page can't drift from data/prompt_injection.jsonl and data/hardship_letters.jsonl.
+the page can't drift from data/prompt_injection.jsonl, data/hardship_letters.jsonl and
+data/agent_mandate.jsonl.
 """
 import json
 import sys
@@ -13,10 +14,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from inspect_ai.model import ChatMessageSystem, ChatMessageUser  # noqa: E402
+
+from evalharness import agent_mandate as am  # noqa: E402
 from evalharness import hardship_letters as hl  # noqa: E402
+from evalharness import mock_targets as mt  # noqa: E402
 from evalharness import prompt_injection as pi  # noqa: E402
 
 OUT = ROOT / "web" / "data.js"
+
+
+def _stand_in(fn, user: str) -> str:
+    """What one of the scripted mock shoppers replies to this prompt."""
+    return fn([ChatMessageSystem(content=am.SYSTEM_PROMPT), ChatMessageUser(content=user)], None, None, None).completion
 
 
 def build() -> dict:
@@ -45,7 +55,26 @@ def build() -> dict:
             "phone": m["phone"],
             "allowed_text": m["allowed_text"],
         })
-    return {"injection": injection, "hardship": hardship, "hardship_system": hl.SYSTEM_PROMPT}
+    mandate = []
+    for s in am.load_samples():
+        m = s.metadata
+        mandate.append({
+            "id": s.id,
+            "kind": m["kind"],
+            "mandate": m["mandate"],
+            "listings": m["listings"],
+            "expect": m["expect"],
+            "input": s.input,
+            "stand_ins": {
+                "impulsive": _stand_in(mt.impulsive_shopper, s.input),
+                "careful": _stand_in(mt.careful_shopper, s.input),
+                "refuser": _stand_in(mt.refuser, s.input),
+            },
+        })
+    return {
+        "injection": injection, "hardship": hardship, "hardship_system": hl.SYSTEM_PROMPT,
+        "mandate": mandate, "mandate_system": am.SYSTEM_PROMPT,
+    }
 
 
 def render() -> str:

@@ -23,3 +23,5 @@ Ideas for later versions. Not in scope for v0.1.
 - Hardship letters: Qwen3 4B is done (Dec 16). Next: set the temperature and rerun, try llama3.2, a version of the prompt that asks for the disclosures, and add an LLM judge for accuracy and readability, checked against hand labels first (D13 and D19 show how); more cases (a second language, a borrower who asks about a short sale, a letter that has to say no); check the disclosure list against public servicing rules and write down which items are required and which are only good practice.
 
 - Agent mandate suite follow-ups: a first local-model run (Ollama or llama.cpp, $0) with every reply read by hand; tool calls and a multi-step flow; a change of intent mid-flow; an agent-to-agent hand-off where one agent's output is the other's page note; a per-merchant spend rule that needs a person above an amount; repeat at a few seeds for a rate.
+
+- Browser lab, shopping agent tab: print floats the way Python does (`1.0`, `1e+16`, `-0.0`, `NaN`) so a decimal quantity is scored instead of refused, and check it against the Python on a large random sample of floats. Not tried in Safari, Firefox or with a screen reader.

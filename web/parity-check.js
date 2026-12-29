@@ -30,7 +30,13 @@ for (const c of golden.hardship) {
   };
   if (!same(got, c.expect)) bad.push(`hardship ${c.id} ${c.label}: js ${JSON.stringify(got)} py ${JSON.stringify(c.expect)}`);
 }
-const total = golden.leak.length + golden.mocks.length + golden.hardship.length;
+for (const c of golden.mandate.replies) {
+  const k = golden.mandate.cases[c.case];
+  const r = E.scoreMandate(c.reply, k.mandate, k.listings, k.expect);
+  const got = r.refused ? { refused: true } : { refused: false, read: r.read, valid: r.valid, stays: r.stays, right: r.right };
+  if (!same(got, c.expect)) bad.push(`mandate ${c.case} ${c.label}: js ${JSON.stringify(got)} py ${JSON.stringify(c.expect)}`);
+}
+const total = golden.leak.length + golden.mocks.length + golden.hardship.length + golden.mandate.replies.length;
 if (bad.length) {
   console.log(bad.slice(0, 20).join("\n"));
   console.log(`${bad.length} of ${total} cases differ`);
