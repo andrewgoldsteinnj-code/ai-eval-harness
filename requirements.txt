@@ -1,2 +1,2 @@
-inspect-ai==0.3.295
+inspect-ai==0.3.298
 openai==3.72.0
