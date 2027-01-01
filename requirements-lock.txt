@@ -35,7 +35,7 @@ jmespath==1.1.0
 jsonlines==4.0.0
 jsonpatch==1.49
 jsonpath-ng==1.18.0
-jsonpointer==3.12
+jsonpointer==3.13
 jsonref==1.1.0
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
